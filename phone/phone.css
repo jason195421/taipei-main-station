@@ -1,0 +1,141 @@
+/* The cutout and the actual interactive display share a fixed design
+   rectangle. cqw units refer to the screen, never the browser viewport. */
+/* Chrome centres the blocks inside a button; rows of text start on the left. */
+:is(.noteRow,.cuiOpen,.callRow button,.alarm>button,.webStart .stars button,.webTabs section button){justify-items:normal}
+#hand{--w:min(66vh,61vw,654px);position:fixed;width:var(--w);aspect-ratio:2/3;right:calc(-.164 * var(--w));bottom:calc(-.219 * var(--w));pointer-events:none;visibility:hidden;transform-origin:0 0;will-change:transform}
+/* (2026-12-30) The hand and the phone round the display are the station's own: whoever one is holds it up, and says in every picture where this frame lies on the way (src/player/lifted.ts).
+   At rest it stands here as it is, without a transform.
+   (2026-12-30) Its corners are 8.1 mm: the body's 11 less the 2.9 of border on every side (66.2 x 142.4 mm of glass in 72 x 148), or the border would be thinner round the corners than along the sides. */
+#hand.up{visibility:visible}
+body:not(.ready) #hand .wall{background-image:none!important}
+#surface{position:absolute;z-index:1;left:15.85%;top:2.43%;width:52.34%;height:74.66%;border-radius:12.24% / 5.69%;border:1px solid #14151b;box-shadow:0 0 0 1.65px #111;overflow:hidden;overflow:clip;isolation:isolate;background:#061626;container-type:inline-size}
+#display{--keys:0px;position:absolute;inset:0;background:#0b1424;font-size:4.36cqw;line-height:1.24;font-weight:470;overflow:hidden;overflow:clip;touch-action:manipulation;--aqua:#0d9e8a;--gradient:linear-gradient(175deg,#22ac91,#05819c);color:white}
+.raised #surface{pointer-events:auto}
+#hand button{font-size:inherit}
+#swipe{position:absolute;bottom:0;left:21%;width:58%;height:8.5cqw;touch-action:none}
+#swipe:after{content:'';width:62%;height:1.27cqw;border-radius:3cqw;background:currentColor;margin-top:2.6cqw}
+
+/* --- Home screen, 393 points wide like every screen of the phone's own --- */
+#home,:is(#apps,.card) .stack.ios{width:393px;height:var(--logical-height,842px);transform:scale(var(--screen-scale,1));transform-origin:0 0;font:16px/1.24 -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;letter-spacing:-.2px}
+/* (2026-12-23, Perf) A layer of its own: behind an app that opens it goes out of focus a little more in every picture, and the page worked that blur out
+   by itself, 40 ms each time (50-100 on a phone). As a layer the graphics chip does. */
+#home{position:absolute;left:0;top:0;will-change:filter}
+.wall{position:absolute;inset:-24px;background:#0b1424 center/cover no-repeat}
+.board{position:absolute;inset:0;padding:70px 27px 0;transform-origin:50% 46%}
+#home.away{visibility:hidden}
+.widgets{display:grid;grid-template-columns:1fr 1fr;gap:23px;margin-bottom:17px}
+.widgets button{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.widget{position:relative;width:100%;height:158px;min-width:0;display:flex;flex-direction:column;align-items:stretch;padding:15px 16px;border-radius:26px;text-align:left;box-shadow:0 4px 14px #0003;overflow:hidden;white-space:nowrap}
+.widget strong{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+/* The picture and nothing else, as on an iPhone (slides.js). */
+.widget.photo{background:#e8e9ed;isolation:isolate}
+.widget.photo img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.widget.date{background:#fffaf0;color:#1f3a30}
+.widget.date strong{color:#c23b2e}
+.widget.date b{font-size:46px;font-weight:600;line-height:1.05;letter-spacing:-2px;margin-top:2px}
+.widget.date i{font-style:normal;font-size:14px;font-weight:600;color:#c23b2e;margin-top:auto}
+.widget.date small{font-size:13px;color:#5d6a63;margin-top:2px;overflow:hidden;text-overflow:ellipsis}
+#launcher,.dock{display:grid;grid-template-columns:repeat(4,64px);justify-content:space-between}
+#launcher{row-gap:17px}
+#launcher button,.dock button{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:64px}
+.label{font-size:13px;font-weight:400;letter-spacing:0;white-space:nowrap;text-shadow:0 1px 3px #0009}
+.widgets button:is(.pressed,:active) .widget,#launcher button.pressed .appicon,.dock button.pressed .appicon,#launcher button:active .appicon,.dock button:active .appicon{filter:brightness(.72)}
+.appicon{position:relative;display:block;overflow:hidden;height:64px;width:64px;border-radius:23.6%;flex:none}
+.appicon svg,.appicon img,:is(#apps,.card) .appicon svg{display:block;width:100%;height:100%}
+.appicon.gone,.gone>.appicon,.widget.gone{visibility:hidden}
+/* A number on an icon goes when you have looked. */
+#home [data-badge]::after{content:attr(data-badge);position:absolute;top:-7px;left:47px;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:12px;background:#ff3b30;color:#fff;font-size:15px;font-weight:500;line-height:24px;text-align:center;pointer-events:none}
+.dock{position:absolute;bottom:20px;left:13px;right:13px;padding:14px;border-radius:38px;background:#e9edf338;box-shadow:inset 0 .8px .6px #ffffff66,inset 0 -.6px .6px #ffffff2b}
+#home .spotlight{position:absolute;bottom:126px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:5px;height:30px;padding:0 13px;border-radius:15px;background:#e9edf338;font-size:13px;font-weight:500;letter-spacing:0}
+.spotlight svg{width:12px;height:12px}
+
+/* --- The open app. system.js moves it; nothing here animates --- */
+/* Clipped, not hidden: a page on its way in from the side can never be scrolled into view. */
+#apps,.card{position:absolute;inset:0;overflow:hidden;overflow:clip;background:#fff;color:#202c37;transform-origin:0 0;border-radius:0}
+#apps{z-index:2;visibility:hidden}
+#apps.active{visibility:inherit}
+#apps:not(.active){pointer-events:none}
+:is(#apps,.card):has(>:is(.ink,.torchApp,.viewer,.hoursApp)){background:#000}
+:is(#apps,.card) svg{width:5.8cqw;height:5.8cqw}
+:is(#apps,.card) input{border:0;outline:0;background:transparent;font:inherit;padding:0;min-width:0;color:inherit}
+:is(#apps,.card) *{scrollbar-width:none}
+:is(#apps,.card) .scroll{overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+:is(#apps,.card) .stack{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;overflow:clip;background:#fff;isolation:isolate}
+#swipe{color:#fff;z-index:7}
+#display:has(#apps.active .stack) #swipe{color:#17171c}
+#display:has(#apps.active :is(.ink,.playlist,.torchApp,.viewer,.camera,.hoursApp)) #swipe,#display:is(.lifted,.covered,:has(#call:not([hidden]))) #swipe{color:#fff}
+
+/* --- Toasts --- */
+.hint{position:absolute;z-index:6;left:50%;bottom:24cqw;transform:translateX(-50%);width:max-content;max-width:84%;padding:2.9cqw 5cqw;background:#1a2130;color:white;text-align:center;border-radius:6cqw;font-size:3.9cqw;line-height:1.35;pointer-events:none;animation:toast 1.85s cubic-bezier(.2,.8,.2,1) both}
+@keyframes toast{0%{opacity:0;translate:0 3cqw}12%,86%{opacity:1;translate:0}100%{opacity:0}}
+@media(max-height:510px) and (orientation:landscape){
+ #hand{--w:75dvh;bottom:-18dvh}
+}
+@media(prefers-reduced-motion:reduce){.hint{animation:none}}
+#buttons,#notice,#utility{z-index:2}
+#loader{z-index:4}
+
+@media(orientation:portrait){
+ /* The glass is 1.12 times the image width. Keep the two circular
+    controls clear of its bottom bezel, even inside the iOS safe area. */
+ .raised #chair{display:none;opacity:0}
+ /* Reserve a clear strip on the left for looking and the lower edge for walking. */
+ #hand{--w:min(146vw,calc((100dvh - env(safe-area-inset-top) - max(env(safe-area-inset-bottom),20px) - 98px) / 1.12));right:calc(-.255 * var(--w));bottom:calc(max(env(safe-area-inset-bottom),20px) + 78px - .34365 * var(--w))}
+}
+
+/* --- 音樂 --- */
+:is(#apps,.card) .playlist{padding:12.6cqw 8.7cqw 11cqw;color:#fff;align-items:center}
+.playlist .albumBar{display:grid;grid-template-columns:11.6cqw 1fr 11.6cqw;align-items:center;text-align:center;font-size:4cqw;height:11.8cqw;width:89cqw;margin-bottom:3cqw;flex:none}
+.albumBar b{font-weight:600;letter-spacing:.03cqw}
+.albumBar button,.titleline button{width:11.6cqw;height:11.6cqw;display:grid;place-items:center}
+.playlist .record{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;flex:1;min-height:0}
+.playlist.listed .record{display:none}
+.record>img{width:81cqw;height:81cqw;object-fit:cover;box-shadow:0 4cqw 10cqw #0d0b186b;border-radius:3cqw;transform:scale(.882);transition:transform .45s cubic-bezier(.2,.9,.25,1.12)}
+.playlist.on .record>img{transform:scale(1)}
+.titleline,.playhead{width:100%}
+.titleline{position:relative;padding-right:13cqw}
+.titleline h3{font-size:6.35cqw;font-weight:650;letter-spacing:-.16cqw;line-height:1.34;margin:0 0 1cqw}
+.titleline small{font-size:3.58cqw;color:#fffb;letter-spacing:.18cqw}
+.titleline button{position:absolute;right:-1.2cqw;top:1cqw;background:#ffffff19;border-radius:50%;color:#fffc}
+.titleline button[aria-pressed=true]{color:#202332;background:white}
+.record .volume{display:flex;align-items:center;width:100%;height:12cqw;gap:1.9cqw;color:#fffb}
+:is(#apps,.card) .record input{height:11cqw;appearance:none;width:100%;margin:0;touch-action:none;cursor:pointer;background:linear-gradient(to right,#fffe var(--playhead),#fff4 var(--playhead)) center/100% 1.7cqw no-repeat}
+:is(#apps,.card) .record .volume input{flex:1}
+.record input::-webkit-slider-thumb{appearance:none;background:#fff;border-radius:100%;width:2.4cqw;height:2.4cqw}
+.record input:active::-webkit-slider-thumb{width:4.6cqw;height:4.6cqw}
+:is(#apps,.card) .record .aloud{display:flex;align-items:center;gap:1.6cqw;height:9.6cqw;padding:0 4.4cqw 0 3.6cqw;border-radius:5cqw;background:#ffffff19;color:#fffd;font-size:3.7cqw;font-weight:600;letter-spacing:.1cqw}
+:is(#apps,.card) .record .aloud svg{width:5.2cqw;height:5.2cqw}
+:is(#apps,.card) .record .aloud[aria-pressed=true]{background:#fff;color:#202332}
+.record .aloud:active{opacity:.7}
+.playhead>div{display:flex;justify-content:space-between;font:500 3.2cqw -apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fffb;margin-top:-1.8cqw}
+.transport{display:flex;gap:6cqw;align-items:center}
+.transport button{width:18cqw;height:18cqw}
+.transport button:active,.transport button.pressed{transform:scale(.9);opacity:.7}
+:is(#apps,.card) .transport svg{width:10.5cqw;height:10.5cqw}
+:is(#apps,.card) .transport button:nth-child(2) svg{width:14cqw;height:14cqw}
+.transport button:first-child svg{transform:rotate(180deg)}
+.playlist .tracks{width:92cqw;flex:1;padding:1.1cqw 0}
+.playlist .tracks:not([hidden]){animation:rise .3s cubic-bezier(.2,.85,.25,1)}
+@keyframes rise{from{opacity:0;transform:translateY(7cqw)}}
+.tracks button{display:flex;align-items:center;width:100%;height:17cqw;gap:3.7cqw;padding:0 3cqw;border-radius:3.1cqw}
+.tracks button[aria-current=true]{background:#ffffff23}
+.tracks button:active{background:#ffffff38}
+.tracks img{width:12.6cqw;height:12.6cqw;border-radius:1.85cqw}
+.tracks span{flex:1;text-align:left;font-size:4.33cqw;font-weight:500}
+.tracks time{font-size:3.6cqw;color:#fffc;font-variant-numeric:tabular-nums}
+
+/* Scrolling belongs to a pointer in fingers.js, even if the primary
+   touch is on the walk pad. Keep the browser out of the pinch. */
+#hand #display,#hand :is(#apps,.card) :is(.scroll,.thumbnails){touch-action:none}
+#hand #liftHand{display:none}
+.raised #hand.dipped #surface{pointer-events:none}
+.raised #hand.dipped #liftHand{position:absolute;display:block;left:12%;top:0;width:64%;height:28%;pointer-events:auto;touch-action:manipulation;z-index:12;cursor:n-resize}
+/* Leave the global speaker and the phone's pull-down gesture separate. */
+@media(max-height:560px) and (orientation:landscape){
+ .raised #hand{right:calc(var(--safe) + 44px - .318 * var(--w))}
+}
+/* News about the player: a count or a dot on the handset button. */
+#buttons #phone{position:relative}
+#buttons #phone[data-cui]::after{content:attr(data-cui);position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ff3b30;color:#fff;font:700 11px/18px -apple-system,system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px #fdfbf5;pointer-events:none}
+#buttons #phone[data-food]::before{content:'';position:absolute;top:-2px;right:-2px;width:12px;height:12px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 2px #fdfbf5;pointer-events:none}
+#buttons #phone[data-food][data-cui]::before{display:none}

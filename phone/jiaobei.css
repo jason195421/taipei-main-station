@@ -1,0 +1,44 @@
+/* 擲筊 (phone/jiaobei.js), after David's own app: near-black, one lacquer red, square seals. 393 px design width. */
+:is(#apps,.card) .stack.ios.jiao{background:#0b0807;color:#f5ede0;color-scheme:dark;--lacquer:#cf3d2e}
+:is(#apps,.card) .jiao .scroll{padding:0 16px}
+:is(#apps,.card) .jiao nav{min-height:44px}
+:is(#apps,.card) .jiao nav .round{background:#f5ede01c;font-size:19px;font-weight:600}
+:is(#apps,.card) .jiao h1{font-size:33px;font-weight:750;margin:0 0 16px;color:#f8f1e6}
+:is(#apps,.card) .jiao h2{font-size:22px;font-weight:720;margin:0}
+:is(#apps,.card) .jiao small{font-size:14px;color:#f5ede08f;font-weight:450;letter-spacing:0}
+.jSeal{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:5px;font:800 14px/1 -apple-system,"PingFang TC",sans-serif;color:#f5ede0;box-shadow:inset 0 0 0 .7px #f5ede059}
+.jSeal.sheng{background:#cf3d2eeb}.jSeal.xiao{background:#c9963feb}.jSeal.yin{background:#9e9e9e8c}.jSeal.li{background:#6bad8feb}
+.jSeal.jEmpty{background:none;box-shadow:inset 0 0 0 1px #f5ede033}
+.jSeal.big{width:58px;height:58px;border-radius:12px;font-size:32px;padding-top:2px;box-sizing:border-box}
+:is(#apps,.card) .jiao .jKey{height:44px;padding:0 22px;border-radius:22px;background:var(--lacquer);color:#fff6ec;font-weight:650;font-size:17px;white-space:nowrap}
+:is(#apps,.card) .jiao .jKey:active{background:#a92e22}
+:is(#apps,.card) .jiao .jKey.wide{width:100%;height:48px;border-radius:24px}
+.jTake{margin:12px 0 26px}
+.jLuck{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 15px;border-radius:20px;background:#f5ede012;box-shadow:inset 0 0 0 .7px #f5ede017}
+.jLuck>span:first-child{display:grid;gap:3px}.jLuck b{font-size:22px;font-weight:720;letter-spacing:-.2px}
+.jThree{display:flex;gap:7px}.jThree .jSeal{width:32px;height:32px;border-radius:7px;font-size:18px}
+.jDay{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 10px}
+.jCount{display:flex;gap:14px;align-items:center;margin:0 0 12px;font-size:17px;font-variant-numeric:tabular-nums}
+.jCount span{display:flex;gap:7px;align-items:center}
+.jCount em{margin-left:auto;display:flex;gap:5px;align-items:center;font-style:normal;font-size:14px;font-weight:650;color:#e2503f;--glyph:15px}
+.jGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 9px;margin:0 0 30px}
+:is(#apps,.card) .jGrid button{display:block;text-align:left;min-width:0}
+.jPic{position:relative;display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#1b1613}
+.jPic img{width:100%;height:100%;object-fit:cover;display:block}.jPic .jSeal{position:absolute;left:8px;top:8px}
+.jPic::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 .7px #f5ede02e;pointer-events:none}
+.jWord{display:flex;justify-content:space-between;align-items:baseline;padding:6px 1px 0}.jWord b{font-size:16px;font-weight:620}
+:is(#apps,.card) .jWord small{font-size:13px;font-variant-numeric:tabular-nums}
+.jNone{margin:2px 0 30px;padding:44px 0;text-align:center;font-size:16px;color:#f5ede08f;border-radius:18px;background:#f5ede00a}
+.jPair{display:block;width:100%;height:auto;aspect-ratio:361/300;border-radius:20px;background:#1b1613;object-fit:cover}
+.jGet{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 2px 28px}.jGet>span{display:grid;gap:3px}.jGet b{font-size:19px;font-weight:680}
+.jHow{list-style:none;margin:12px 0 26px;padding:4px 18px;border-radius:20px;background:#f5ede00f;counter-reset:how}
+.jHow li{counter-increment:how;display:flex;gap:16px;padding:11px 0;font-size:17px;font-weight:520}
+.jHow li::before{content:counter(how);color:#e2503f;font-weight:700;width:10px;font-variant-numeric:tabular-nums}
+.jWords{display:grid;gap:14px;margin:4px 2px 30px}.jWords p{display:flex;gap:13px;align-items:center;margin:0}.jWords span{display:grid;gap:2px}.jWords b{font-size:17px;font-weight:650}.jWords .jSeal{width:36px;height:36px;border-radius:8px;font-size:20px}
+.jOne .jPic{border-radius:20px;margin:0 0 18px}
+.jSay{display:flex;align-items:center;gap:14px}.jSay>span:nth-child(2){flex:1}
+:is(#apps,.card) .jSay h1{margin:0;font-size:30px}.jSay p{margin:2px 0 0;font-size:16px;color:#f5ede0bf}
+.jDots{display:flex;gap:6px}.jDots i{width:8px;height:8px;border-radius:50%;background:#f5ede038}.jDots i.on{background:#e2503f}
+.jRow{margin:12px 0 0;font-size:15px;color:#e2503f;font-weight:600}
+.jOne dl{display:grid;grid-template-columns:auto 1fr;gap:12px 18px;margin:22px 0 30px;padding:16px 18px;border-radius:18px;background:#f5ede00f;font-size:16px}
+.jOne dt{color:#f5ede08f}.jOne dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}

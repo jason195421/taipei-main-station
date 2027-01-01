@@ -1,0 +1,31 @@
+/* 時光機 (phone/hours.js): the platform at that hour behind everything, 393 points wide. */
+:is(#apps,.card) .ios.hoursApp{background:#05070c;color:#fff;color-scheme:dark}
+.hoursView,.hoursShade{position:absolute;inset:0;pointer-events:none}
+.hoursView>i,.hoursStops .shot i{position:absolute;inset:0;background:center/cover no-repeat}
+.hoursView>i{inset:-10px;animation:hoursDrift 26s ease-in-out infinite alternate}
+@keyframes hoursDrift{from{transform:scale(1.005)}to{transform:scale(1.055) translateY(-5px)}}
+.hoursApp i.day{background-image:url(hours-day.webp)}.hoursApp i.night{background-image:url(hours-night.webp)}
+.hoursShade{background:linear-gradient(#0008,#0004 24%,#0000 40%,#0000 60%,#0009)}
+.hoursNow{position:relative;margin-top:68px;display:flex;flex-direction:column-reverse;text-align:center;text-shadow:0 2px 22px #0005}
+.hoursNow b{display:flex;justify-content:center;height:128px;font-size:118px;font-weight:560;line-height:128px;letter-spacing:-5px;font-variant-numeric:tabular-nums;transform:scaleY(1.2);transform-origin:50% 0}
+.hoursNow b>span{display:block;height:128px;overflow:hidden;overflow:clip;-webkit-mask:linear-gradient(#0000,#000 14%,#000 86%,#0000);mask:linear-gradient(#0000,#000 14%,#000 86%,#0000)}
+.hoursNow b i{display:block;font-style:normal;transform:translateY(calc(var(--n)*-128px));transition:transform .95s cubic-bezier(.22,1.12,.36,1)}
+.hoursNow b em{display:block;height:128px;font-style:normal}
+.hoursNow b u{text-decoration:none;translate:0 -9px;margin:0 1px}
+.hoursNow span:nth-of-type(2) i{transition-delay:.05s}.hoursNow span:nth-of-type(3) i{transition-delay:.1s}.hoursNow span:nth-of-type(4) i{transition-delay:.15s}
+.hoursApp.together .hoursStops{display:none}
+.hoursApp.still *{transition:none!important}
+.hoursNow p{margin:0 0 3px;display:flex;justify-content:center;gap:10px;font-size:19px;font-weight:500}
+.hoursNow p strong{font-weight:680}
+.hoursNow p span{font-variant-numeric:tabular-nums}
+.hoursStops{position:absolute;left:56px;right:56px;bottom:34px;display:flex;gap:0;padding:12px 8.5px 13px;border-radius:38px;background:#1c222e73;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:inset 0 .8px .6px #ffffff66,inset 0 -.6px .6px #ffffff2b,0 12px 34px #0005}
+:is(#apps,.card) .hoursStops button{flex:none;width:88px;display:flex;flex-direction:column;align-items:center;color:#fff}
+.hoursStops .shot{position:relative;display:block;width:76px;height:104px;border-radius:25px;overflow:hidden;box-shadow:0 0 0 .7px #ffffff4d}
+/* (Of each what it is about: people waiting, the one in the torchlight.) */
+.hoursStops .shot i{background-size:auto 240%;background-position:50% 82.6%}.hoursStops .shot i.night{background-size:auto 630%;background-position:57.2% 69.6%}
+.hoursStops .shot i+i{clip-path:polygon(100% 0,100% 100%,0 100%)}
+.hoursStops b{margin-top:9px;font-size:15px;font-weight:620;letter-spacing:-.2px}
+.hoursStops small{margin-top:3px;font-size:14px;color:#ffffffc7;font-variant-numeric:tabular-nums}
+.hoursStops button:active .shot{scale:.955}
+.hoursStops .hoursRing{position:absolute;left:10.5px;top:8px;width:84px;height:112px;border-radius:29px;box-shadow:inset 0 0 0 3px #fff;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.hoursView>i{animation:none}.hoursNow b i{transition:none}}

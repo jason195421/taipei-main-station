@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="zh-Hant" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="utf-8">
+<title>台北車站 BL12 · 板南線月台漫遊</title>
+<meta name="description" content="第一人稱走進台北車站 B3，在板南線第 3、4 月台等車。末班車離站後，打開手機手電筒，走過寂靜的月台。">
+<link rel="canonical" href="https://taipei-main-station.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="台北車站 BL12">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://taipei-main-station.pages.dev/">
+<meta property="og:title" content="台北車站 BL12 · 板南線月台漫遊">
+<meta property="og:description" content="第一人稱走進台北車站 B3，在板南線第 3、4 月台等車。末班車離站後，打開手機手電筒，走過寂靜的月台。">
+<meta property="og:image" content="https://taipei-main-station.pages.dev/bl12-b3.jpg?v=2">
+<meta property="og:image:secure_url" content="https://taipei-main-station.pages.dev/bl12-b3.jpg?v=2">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="台北車站板南線月台的遊戲畫面：列車停在月台邊，車門開著，乘客在候車線上等車。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="台北車站 BL12 · 板南線月台漫遊">
+<meta name="twitter:description" content="第一人稱走進台北車站 B3，在板南線第 3、4 月台等車。末班車離站後，打開手機手電筒，走過寂靜的月台。">
+<meta name="twitter:image" content="https://taipei-main-station.pages.dev/bl12-b3.jpg?v=2">
+<meta name="twitter:image:alt" content="台北車站板南線月台的遊戲畫面：列車停在月台邊，車門開著，乘客在候車線上等車。">
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101216">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="station.css">
+<link rel="stylesheet" href="phone/phone.css">
+<link rel="stylesheet" href="phone/system.css">
+<link rel="stylesheet" href="phone/utilities.css">
+<link rel="stylesheet" href="phone/browser.css">
+<link rel="stylesheet" href="phone/control-center.css">
+<link rel="stylesheet" href="phone/cui.css">
+<link rel="stylesheet" href="phone/delivery.css">
+<link rel="stylesheet" href="phone/torch.css">
+<link rel="stylesheet" href="phone/jiaobei.css">
+<link rel="stylesheet" href="phone/hours.css">
+<link rel="stylesheet" href="phone/me.css">
+<link rel="stylesheet" href="phone/call.css">
+<link rel="stylesheet" href="phone/visit.css">
+  <script type="module" crossorigin src="/assets/index-DW9uhtBW.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-B8fQ5QQG.css">
+</head>
+<body>
+<canvas tabindex="0" id="game" aria-label="台北車站 BL12"></canvas>
+<div id="loader">
+ <div><img src="favicon.svg" width="66" height="66" alt=""><h1>台北車站<small>TAIPEI MAIN STATION</small></h1></div>
+ <progress max="1" value="0" aria-label="載入月台"></progress>
+ <a id="outside" hidden></a>
+ <p role="status" id="loadStatus"></p>
+ <button type="button" id="retry" hidden>重新載入</button>
+ <p id="loadDetail"></p>
+ <aside id="within" hidden><img alt="" fetchpriority="low"><p></p></aside>
+</div>
+<div id="pad" aria-hidden="true">
+ <div id="stick"></div>
+</div>
+<div id="utility"><button id="volume" type="button" aria-label="靜音" title="靜音" aria-keyshortcuts="V" aria-pressed="true">
+ <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/>
+  <path class="waves" d="M16 8a6 6 0 0 1 0 8m2.5-11a10 10 0 0 1 0 14"/>
+  <path class="quiet" d="M16 9l5 6m0-6-5 6"/>
+ </svg>
+</button></div>
+<div id="captions" aria-live="polite"></div>
+<div id="buttons">
+ <button id="chair" aria-keyshortcuts="C" class="rideBtn" hidden>
+ <svg viewBox="0 0 24 24"><path d="M4 4a2 2 0 0 1 4 0l1.2 7H17a2 2 0 0 1 0 4H8.5a3 3 0 0 1-3-2.5zM7 16v4h13"/><path class="stand" d="M17 9V2m-3 3 3-3 3 3"/></svg><span>坐下</span></button>
+ <div id="eat"><button id="bite" aria-keyshortcuts="Space" aria-label="按住吃" class="rideBtn" hidden>
+ <svg viewBox="0 0 24 24"><path d="M4 21v-3.6C2.3 15.9 1.3 13.8 1.3 11.4 1.3 6.7 4.8 3.2 9.3 3.2c3.5 0 5.8 2.1 6.2 5.2l1.1 1.9c.3.5 0 .9-.5 1h-.8L11 13.3l3.3 3.7c.5.9-.1 1.7-1 1.7h-2.6V21"/><path class="fill" d="M23 12.6v5q0 1-1 1h-4.3q-.9 0-.9-.9 1.2 0 1.2-1.1 0-.8-.9-1.1 1-.4.9-1.3-.1-.8-1-1 0-.6.6-.6H22q1 0 1 1Z"/></svg></button>
+<button id="toss" aria-keyshortcuts="T" class="rideBtn" hidden>
+ <svg viewBox="0 0 24 24"><circle cx="11" cy="5" r="2.2"/><path d="M11 8.2 10 14.6l-4 6.8M10 14.6l4.4 2.4.6 4.4M10.8 10.2l4.6 2.2M10.8 10.2 6.8 8.6 5 5.2"/><circle class="fill" cx="4.4" cy="3.8" r="1.8"/><path class="arc" d="M15.4 6.8q3.2-5 6.8 1"/></svg></button></div>
+ <button id="phone" aria-expanded="false" aria-label="手機" aria-keyshortcuts="P Tab" title="手機 (P / Tab)" hidden><span id="phoneIcon" aria-hidden="true"></span></button></div>
+<div id="notice" role="status"></div>
+<div id="hand" inert>
+ <div id="surface">
+  <div id="display">
+    <div id="home"></div>
+    <div id="apps"></div>
+    <section id="controls" aria-label="控制中心" hidden></section>
+    <header id="status"><b></b><i></i><button id="quick" aria-label="控制中心" title="控制中心 Q" aria-expanded="false" aria-controls="controls"></button></header>
+    <button id="swipe" aria-label="回到主畫面"></button>
+  </div>
+ </div>
+</div>
+<script data-mobile-web>
+// Install before the app's scripts. No fetch, sound or storage access on import.
+window.mobileWeb = (() => {
+  'use strict'
+  // (2026-12-28) A page that is loaded again lies in the same memory as the one before it, and what that one held went only when Safari tidied up, minutes later: 1300 to
+  // 1750 MB while the new one loaded. Asked for first of all (src/sweep.ts says how) it is 780. The other half is in tools/pages/_headers: no-store. Without it Safari keeps
+  // a page one has left whole, for the back button, and whoever opened the link again had two stations at once.
+  if (/^Apple/.test(navigator.vendor)) try { for (let i = navigator.maxTouchPoints ? 2 : 5; i--;) new WebAssembly.Memory({initial:1}) } catch {}
+  // (2026-12-23) The station's large files have a second name, /f/<hash of what is in them>/crowd/r7-0.bin (vite.config.js), which the
+  // browser may keep for good: the next visit doesn't even ask for them. Without one, or when it is gone after a new release,
+  // they come under the plain name.
+  const names = {}, plain = window.fetch.bind(window), asked = new Set()
+  const lasting = path => {
+    const key = path[0] === '/' ? path.slice(1) : '', hash = names[key] || names[key.slice(0, key.lastIndexOf('/') + 1)]
+    return key && hash ? '/f/' + hash + path : path
+  }
+  // (2026-12-27) A name with a z behind its hash: shapes and movements packed closer than gzip can (zstd, vite.config.js), the trains in 1.7 MB instead of 3.0 and
+  // not a number changed. They are given out unpacked; whoever takes them takes both (src/unpack.ts). The unpacker's memory goes when nothing has come for a while.
+  const tight = name => /^\/f\/[0-9a-f]+z\//.test(name)
+  // (2026-12-29, a player at a desk: it loads for ever) It is waited for so long and no longer. Everything that comes packed stood behind it at a quarter of the bar when it hung;
+  // now this page takes the plain ones from then on (loose), which need none.
+  let unpacker, open, shut, loose = false
+  const within = (work, ms) => new Promise((done, fail) => {
+    const timer = setTimeout(() => fail(new Error('Timeout')), ms)
+    work.then(done, fail).finally(() => clearTimeout(timer))
+  })
+  const ready = () => {
+    if (loose) return Promise.reject(new Error('No unpacker'))
+    const stop = new AbortController()
+    return unpacker ??= within(plain(lasting('/basis/zstd.wasm'), {signal:stop.signal}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer() })
+      .then(bytes => WebAssembly.compile(bytes)), 15000).catch(error => { loose = true; stop.abort(); throw error })
+  }
+  const opened = () => {
+    clearTimeout(shut); shut = setTimeout(() => { open = undefined }, 2500)
+    return open ??= within(ready().then(code => WebAssembly.instantiate(code, {env:{emscripten_notify_memory_growth() {}}})), 20000).then(made => made.exports)
+      .catch(error => { open = undefined; loose = true; throw error })
+  }
+  const untied = (z, bytes) => {
+    const n = bytes.length, from = z.malloc(n)
+    new Uint8Array(z.memory.buffer).set(bytes, from)
+    const size = Number(z.ZSTD_findDecompressedSize(from, n)), to = z.malloc(size)
+    const whole = z.ZSTD_decompress(to, size, from, n) === size && new Uint8Array(z.memory.buffer).slice(to, to + size)
+    z.free(from); z.free(to)
+    if (!whole) throw new Error('Truncated data')
+    return whole
+  }
+  // (2026-12-28) A large one that comes while somebody walks is unpacked beside the page, by a helper that goes right after: the trains held the picture for a frame and a half.
+  // (One after the other: each has 16 MB of its own, and the first way upstairs had three at a time.)
+  let turn = Promise.resolve()
+  const beside = async bytes => {
+    const code = await ready(), url = URL.createObjectURL(new Blob([`onmessage=async({data:[code,bytes]})=>{try{const whole=(${untied})((await WebAssembly.instantiate(code,{env:{emscripten_notify_memory_growth(){}}})).exports,bytes);postMessage(whole,[whole.buffer])}catch{postMessage(0)}}`], {type:'text/javascript'}))
+    const helper = new Worker(url)
+    try {
+      return await new Promise((done, fail) => {
+        helper.onmessage = e => e.data ? done(e.data) : fail(); helper.onerror = helper.onmessageerror = fail
+        setTimeout(fail, 6000)
+        helper.postMessage([code, bytes])
+      })
+    } finally { helper.terminate(); URL.revokeObjectURL(url) }
+  }
+  const untie = async bytes => {
+    let whole
+    if (window.platform && bytes.length > 3e5) try {
+      const mine = turn.then(() => beside(bytes)); turn = mine.then(() => {}, () => {}); whole = await mine
+    } catch {}
+    whole ??= untied(await opened(), bytes)
+    bytes.buffer.transfer?.(0)
+    return whole
+  }
+  // (2026-12-27) What nobody can begin without sets out with the page: while the program was being read, a second and a half, the line stood idle.
+  const early = new Map()
+  const ahead = path => {
+    const stop = new AbortController(), answer = take(path, {signal:stop.signal})
+    answer.catch(() => {}); early.set(path, {stop, answer})
+  }
+  /** The answer, and whether it is still to be unpacked. */
+  const take = async (what, options) => {
+    const url = what instanceof Request ? what.url : String(what)
+    const path = url.startsWith(location.origin + '/') ? url.slice(location.origin.length) : url, kept = lasting(path)
+    const set = early.get(path)
+    if (set && !options?.cache) {
+      early.delete(path); options?.signal?.addEventListener('abort', () => set.stop.abort(), {once:true})
+      return set.answer
+    }
+    // (A second try takes the plain one, for which nothing has to be unpacked here.)
+    if (kept !== path && !(tight(kept) && (loose || options?.cache === 'reload'))) {
+      // Asked for a second time something was wrong with it: what the browser has kept is checked with the server.
+      const check = asked.has(kept) && !options?.cache ? {cache:'no-cache'} : {}
+      asked.add(kept)
+      const r = await plain(kept, {...(what instanceof Request ? {signal:what.signal} : {}), ...options, ...check})
+      if (r.ok) return [r, tight(kept)]
+    }
+    return [await plain(what, options)]
+  }
+  const request = async (what, options) => {
+    const [r, tied] = await take(what, options)
+    if (!tied) return r
+    const bytes = new Uint8Array(await r.arrayBuffer())
+    try { return new Response(await untie(bytes)) } catch { return plain(what, options) }
+  }
+  window.fetch = request
+  if (names.length !== 6) ready().catch(() => {})
+  for (const path of ['/crowd/riders.bin', '/geo/b3.glb.bin']) ahead(path)
+  const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  const channels = new Set()
+  let away = false, fallback
+
+  // WebKit without a writable AudioSession can route Web Audio through the
+  // media channel while a local silent WAV plays. Use one element per page.
+  function silentWav() {
+    const u16 = n => String.fromCharCode(n & 255, n >>> 8 & 255)
+    const u32 = n => u16(n) + u16(n >>> 16)
+    const rate = 8000, samples = '\0'.repeat(2 * rate)
+    return 'data:audio/wav;base64,' + btoa('RIFF' + u32(36 + samples.length) +
+      'WAVEfmt ' + u32(16) + u16(1) + u16(1) + u32(rate) + u32(2 * rate) +
+      u16(2) + u16(16) + 'data' + u32(samples.length) + samples)
+  }
+  function route() {
+    const active = channels.size > 0 && !document.hidden && !away
+    const type = active ? 'playback' : 'ambient'
+    try {
+      const session = navigator.audioSession
+      if (session && session.type !== type) session.type = type
+      if (session && session.type === type) {
+        fallback?.pause()
+        return
+      }
+    } catch { /* Some web views expose a read-only session. */ }
+    if (!apple) return
+    try {
+      if (!active) { fallback?.pause(); return }
+      if (!fallback) {
+        fallback = new Audio(silentWav())
+        fallback.loop = true
+        fallback.setAttribute('playsinline', '')
+      }
+      if (fallback.paused) fallback.play()?.catch(() => {})
+    } catch { /* Audio is optional. A later gesture can retry. */ }
+  }
+  // Call from the same gesture as AudioContext.resume(), including touchend.
+  // Independent mixers can be muted without silencing one another.
+  function playback(channel, enabled = true) {
+    if (enabled) channels.add(channel)
+    else if (!channels.delete(channel)) return
+    route()
+  }
+  function refresh() { if (channels.size) route() }
+  document.addEventListener('visibilitychange', refresh)
+  window.addEventListener('pagehide', () => { away = true; refresh() })
+  window.addEventListener('pageshow', () => { away = false; refresh() })
+  for (const name of ['pointerup', 'touchend', 'keydown', 'click']) {
+    window.addEventListener(name, e => { if (e.isTrusted) refresh() }, {capture:true, passive:true})
+  }
+
+  // A slow player can still finish. Count only visible time without progress.
+  // The watchdog is installed before any external script or module graph.
+  // (2026-12-29) Or 45 s of it in all, however the bar moves: from then on the way out stays, and under it stands what a picture of the page has to tell us
+  // (which program, how far, how long, which graphics chip). It is shown and sent nowhere.
+  function watchStartup({loader, canvas, status, retry, detail, onLoss}) {
+    const bar = loader.querySelector('progress')
+    let initial = status.textContent, long = '載入時間較長，可以繼續等待或重新載入。', timer, last = -1, done = false, failed = false, waiting = false
+    let spent = 0, stays = false, chip = '', then = performance.now()
+    const second = setInterval(() => {
+      if (done) { clearInterval(second); return }
+      const now = performance.now()
+      if (!document.hidden && !failed) spent += (now - then) / 1000
+      then = now
+      if (spent > 45 && !stays && !failed && !waiting) { stays = true; offer(long) }
+      if (retry.hidden) { detail.textContent = ''; return }
+      const program = document.querySelector('script[src*="/assets/index-"]')?.src.match(/index-([\w-]+)\.js/)?.[1]
+      detail.textContent = [program, Math.round(bar.value * 100) + '%', Math.round(spent) + ' s', chip].filter(Boolean).join(' · ')
+    }, 1000)
+    const reload = () => location.reload()
+    const label = retry.textContent
+    function offer(text, action = reload, title = label) {
+      clearTimeout(timer)
+      status.textContent = text
+      retry.textContent = title
+      retry.onclick = action
+      retry.hidden = false
+    }
+    function watch() {
+      clearTimeout(timer)
+      if (failed || done || waiting || document.hidden) return
+      timer = setTimeout(() => {
+        if (!document.hidden) offer(long)
+      }, 30000)
+    }
+    function progress(value) {
+      if (done || failed || waiting || value <= last) return
+      last = value
+      bar.value = Math.min(.98, value)
+      if (stays) return
+      status.textContent = initial
+      retry.hidden = true
+      watch()
+    }
+    // (2026-12-27, a player: 「想用電腦玩但是好像一直進不去」) A browser that draws without the graphics chip takes minutes to get here, if it ever does: say why.
+    // (2026-12-29: and the button for it at once.)
+    function slow() {
+      if (failed || done) return
+      long = initial = '這個瀏覽器沒有開啟「硬體加速」，3D 畫面會非常慢。請在瀏覽器設定裡打開它，再重新載入。'
+      stays = true
+      if (!waiting) offer(long)
+    }
+    function fail(reason) {
+      if (failed || done) return
+      failed = true
+      console.error(reason)
+      loader.classList.add('error')
+      offer(/WebGL|WebAssembly|hardware acceleration/i.test(String(reason))
+        // (2026-12-29: whoever sits at a computer has one of them already; there it is mostly this switch.)
+        ? matchMedia('(pointer:fine)').matches ? '無法啟動 3D 畫面。請在瀏覽器設定裡打開「硬體加速」，再重新載入。' : '無法啟動 3D 畫面，請用 Safari 或 Chrome 開啟。'
+        : /^Syntax/.test(reason) ? '瀏覽器版本太舊，無法開啟。請把手機系統或瀏覽器更新到最新版，再重新載入。'
+        : '載入失敗，請檢查網路或用 Safari、Chrome 開啟。')
+    }
+    function reconnect(resolve) {
+      if (failed || done) return
+      waiting = true
+      loader.classList.add('error')
+      offer('下載中斷，請檢查網路連線後再試一次。', () => {
+        if (failed || done) return
+        waiting = false
+        loader.classList.remove('error')
+        if (stays) offer(long)
+        else { status.textContent = initial; retry.hidden = true }
+        watch()
+        resolve()
+      }, '重試')
+    }
+    function ready() {
+      if (failed || done) return
+      done = true
+      clearTimeout(timer)
+      bar.value = 1
+      retry.hidden = true
+      loader.inert = true
+      document.body.classList.add('ready')
+    }
+    // (2026-12-27) The picture can't go on: a phone that runs short of memory takes it away, mostly from a page nobody looks at. The station loads again by itself, as soon as
+    // somebody looks, behind the picture it always opens with. After three times in two minutes it says so and waits for a hand.
+    function halt() {
+      failed = true
+      loader.inert = false
+      loader.style.zIndex = 9999
+      document.body.classList.remove('ready')
+      onLoss?.()
+    }
+    function lose() {
+      if (failed) return
+      halt()
+      try {
+        const key = 'bl12.again', times = (sessionStorage.getItem(key) || '').split(' ').filter(t => Date.now() - t < 120000)
+        if (times.length < 3) {
+          bar.value = 0
+          status.textContent = initial
+          const again = () => {
+            if (document.hidden) return
+            // (2026-12-29: storage that reads but is full. It came after the try below was long over, and the page stood there with an empty bar.)
+            try { sessionStorage.setItem(key, [...times, Date.now()].join(' ')) } catch { hand(); return }
+            location.reload()
+          }
+          document.addEventListener('visibilitychange', again)
+          again()
+          return
+        }
+      } catch { /* storage off */ }
+      hand()
+    }
+    function hand() {
+      loader.classList.add('error')
+      offer('畫面中斷，請重新載入。')
+    }
+    // (2026-12-30) They went on in another browser (below). Two stations at once are too much for a phone: this one stops where it is, gives back what the graphics chip holds,
+    // and begins anew if somebody wants it here after all.
+    function leave() {
+      if (failed) return
+      halt()
+      clearInterval(second)
+      detail.textContent = ''
+      loader.classList.add('error')
+      offer('', reload, '在這裡玩')
+      window.stop()
+      if (chip) canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext()
+    }
+    canvas.addEventListener('webglcontextlost', event => { event.preventDefault(); lose() })
+    window.addEventListener('error', event => {
+      if (event.target?.tagName === 'SCRIPT') fail('Script unavailable: ' + event.target.src)
+      // (2026-12-28, a player: 「有人跟我一樣一直玩不了嗎」) An old browser can't read the code at all; it stood at 載入中 for ever and said nothing.
+      else if (event.error instanceof SyntaxError || /SyntaxError/.test(event.message)) fail('Syntax: ' + event.message)
+    }, true)
+    document.addEventListener('visibilitychange', () => { then = performance.now(); watch() })
+    progress(0)
+    return {progress, fail, slow, ready, reconnect, lose, leave, get failed() { return failed }, set chip(name) { chip = name }}
+  }
+
+  // Stage an individual part before exposing it to the player. A failed
+  // or truncated transfer can then restart without emitting duplicate bytes.
+  async function download(url, options, size) {
+    for (let attempt = 0; ; ++attempt) {
+      const controller = new AbortController()
+      const abort = () => controller.abort()
+      const signal = options?.signal
+      let timer
+      const arm = () => {
+        clearTimeout(timer)
+        timer = setTimeout(abort, 25000)
+      }
+      if (signal?.aborted) throw new Error('Cancelled')
+      signal?.addEventListener('abort', abort, {once:true})
+      try {
+        arm()
+        // (2026-12-27) What one has in one's hands, and how they hold it (1.9 MB): before the voices, the traffic and the clothes of the platform.
+        const [r, tied] = await take(url, {...(url.startsWith('/player/') ? {priority:'high'} : {}), ...options, signal:controller.signal, ...(attempt ? {cache:'reload'} : {})})
+        if (!r.ok) throw new Error('HTTP ' + r.status)
+        if (r.body?.getReader) {
+          const known = !tied && size, bytes = known && new Uint8Array(size), chunks = [], reader = r.body.getReader()
+          let offset = 0
+          for (;;) {
+            const {value, done} = await reader.read()
+            if (done) break
+            if (value.length) arm()
+            if (known) bytes.set(value, offset)
+            else chunks.push(value)
+            offset += value.length
+            options?.seen?.(offset, +r.headers.get('content-length'))
+          }
+          if (!offset || (known && offset !== size)) throw new Error('Truncated data')
+          if (bytes) return bytes
+          const all = new Uint8Array(await new Blob(chunks).arrayBuffer())
+          // (2026-12-28) The pieces go at once: they lay here until the page tidied up as a whole, minutes later.
+          for (const {buffer} of chunks) buffer.transfer?.(0)
+          return tied ? await untie(all) : all
+        }
+        const bytes = new Uint8Array(await r.arrayBuffer())
+        if (tied) return await untie(bytes)
+        if (!bytes.length || (size && bytes.length !== size)) throw new Error('Invalid data')
+        return bytes
+      } catch (error) {
+        abort()
+        if (attempt || signal?.aborted) throw error
+      } finally {
+        clearTimeout(timer)
+        signal?.removeEventListener('abort', abort)
+      }
+    }
+  }
+  return {playback, watchStartup, download, lasting}
+})()
+</script>
+<script>
+  // (2026-12-25) Two modes that are gone: whoever had one of them on has the station as it is.
+  try { localStorage.removeItem('bl12.kids'); localStorage.removeItem('bl12.christmas') } catch {}
+</script>
+<script>
+  window.stationLoad = mobileWeb.watchStartup({
+    loader:document.getElementById('loader'), canvas:document.getElementById('game'),
+    status:document.getElementById('loadStatus'), retry:document.getElementById('retry'), detail:document.getElementById('loadDetail'),
+    onLoss:() => window.dispatchEvent(new Event('stationlost'))
+  })
+  // (2026-12-30, David) Somebody of 換人 stands on the loading picture (not the rat, nor the cockroach), another one every time, at the bottom or hanging head
+  // down from the top, and says one line and its punchline: about what happens in the station ("when loading in safari just something funny related to the
+  // things in the game"), and inside LINE, Threads, Instagram and Facebook (the same as in src/quality.ts) that Safari does it better, where a page isn't
+  // closed for its memory so soon. One plays on there without doing anything. LINE opens a link with openExternalBrowser=1 in the phone's own browser
+  // (developers.line.biz, "Opening a URL in an external browser"), its button is under the bar; the others have no such thing one can rely on, only their menu.
+  // Whatever they say, the last words in the bubble are that it is a game (David): 此遊戲純屬娛樂…
+  ;(() => {
+    const who = navigator.userAgent, line = /\bLine\//.test(who)
+    const box = document.getElementById('within'), face = box.querySelector('img'), text = box.querySelector('p'), link = document.getElementById('outside')
+    // What somebody has here isn't there in another browser: whoever has something to lose hears of it only when the page has been closed on them twice in a short while
+    // (quality.ts writes that down).
+    let owns = false, closes = false
+    try {
+      owns = Object.keys(localStorage).some(key => /^(bl12\.(atm|photos|lost|jiao)|ride\.(memorial|duel|games\.(best|grade|papers)))/.test(key))
+      const {open, ends} = JSON.parse(localStorage.getItem('bl12.quality') || '{}')
+      closes = !!open && Array.isArray(ends) && ends.some(end => Date.now() - end < 9e5)
+    } catch { /* storage off */ }
+    const move = (line || /Instagram|FBA[NV]|Barcelona/.test(who)) && (!owns || closes)
+    // Two of each one's own, and for whoever hangs head down some more. {b}: the better browser, {a}: where one is.
+    const lines = move ? {own:['你等等一定會撞我。\n至少用{b}撞。', '根據統計，用{b}的人\n100%都在用{b}。'], 30:['兄弟，混哪裡的？\n{a}？換{b}再來。', '狼若回頭，\n八成是{a}又卡了。'],
+      32:['阿嬤都換{b}了，\n你還在用{a}？', '吃飽沒？\n吃飽就去換{b}。'], 33:['各位鄉親，\n懇請惠賜{b}一票！', '里內廣播：卡住的，\n請移車到{b}。'],
+      25:['我什麼都掃得掉，\n就lag掃不掉。', '施主，放下{a}，\n立地換{b}。'], 28:['卡粉可以，\n卡畫面不行。', '畫面一卡，\n觸及率只剩我媽。'],
+      bird:['咕咕。\n（{a}會放你鴿子）', '咕咕咕。\n（第三次了：換{b}）']} :
+      {own:['我先站好，\n等你來撞。', '手機我先抓緊，\n你每次都撞掉。'], 30:['兄弟別催，\n檳榔還在包。', '我不是佔博愛座，\n我幫阿嬤暖椅子。'],
+      32:['女廁還在排隊，\n你急什麼？', '別急，\n先吃飽再撞人。'], 33:['我簡單講兩句，\n講完就載入好了。', '里內廣播：\n要撞人的請排隊。'],
+      25:['地板剛拖好，\n這次拜託不要吐。', '小強都趕走了。\n……應該啦。'], 28:['載入也要拍，\n沒拍等於沒載。', '等等撞到我，\n記得拍左臉。'],
+      bird:['咕咕。\n（白天沒事，晚上再說）', '咕。\n（遊戲還在孵）']}
+    const down = move ? ['你手機拿反了啦。\n順便換{b}。', '血都衝到頭了，\n你還不換{b}？', '我倒掛著等你換{b}，\n都過三站了。'] :
+      ['你手機拿反了啦。\n算了，快載好了。', '手扶梯走錯邊，\n就會變這樣。', '血都衝到頭了，\n拜託載快一點。']
+    const any = of => of[Math.floor(Math.random() * of.length)], speaker = any(Object.keys(lines)), top = Math.random() < .5
+    const browser = /Android/.test(who) ? 'Chrome' : 'Safari', app = line ? 'LINE' : /Barcelona/.test(who) ? '脆' : /Instagram/.test(who) ? 'IG' : 'FB'
+    const joke = any(!top ? lines[speaker] : lines[speaker].concat(speaker === 'bird' ? '咕？\n（你手機拿反了吧）' : down))
+    box.classList.toggle('top', top)
+    // (The \u200b: where a line may end, station.css.)
+    const only = '此遊戲純屬娛樂，現實請勿\u200b在捷運上吃東西\u200b以及任何非法行為'
+    const say = (words, how) => {
+      text.textContent = words.replaceAll('{b}', browser).replaceAll('{a}', app).replace(/([\u4e00-\u9fff])(?=\w)|([\w%])(?=[\u4e00-\u9fff])/g, '$& ')
+      // On lines of their own, or side by side where the bubble is wide enough.
+      for (const [at, more] of [how, move && owns && '這裡的紀錄帶不過去喔', only].filter(Boolean).entries()) text.append(at ? ' ' : '\n', Object.assign(document.createElement('small'), {textContent:more}))
+    }
+    const menu = `點${line ? '選單' : '「⋯」'} → 用瀏覽器開啟，更順`
+    face.src = `phone/says-${speaker}.webp`
+    box.hidden = false
+    // (With it in the address and still in here, LINE didn't do it.)
+    if (!move || !line || /[?&]openExternalBrowser=1\b/.test(location.search)) { say(joke, move && menu); return }
+    say(joke)
+    link.textContent = `用 ${browser} 開啟，更順`
+    link.href = location.origin + location.pathname + '?openExternalBrowser=1' + location.hash
+    link.hidden = false
+    let tapped = 0
+    link.addEventListener('click', () => { tapped = Date.now(); setTimeout(() => {
+      if (document.hidden || stationLoad.failed) return
+      link.style.visibility = 'hidden'; say('{a}不放人。', menu)
+    }, 2000) })
+    document.addEventListener('visibilitychange', () => { if (document.hidden && Date.now() - tapped < 10000) stationLoad.leave() })
+  })()
+  // A web view may forbid history changes even for a same-origin URL.
+  if (location.search) {
+    try { history.replaceState(history.state, '', location.pathname + location.hash) } catch {}
+  }
+</script>
+<script src="posters.js"></script>
+<script src="station.js"></script>
+</body>
+</html>
+

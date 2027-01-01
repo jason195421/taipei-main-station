@@ -1,0 +1,69 @@
+/* 脆: a text-first feed in the handset's iOS style (393 px design width). */
+:is(#apps,.card) .stack.cui{--cui:#e07c0e;--ink:#15161a;--muted:#8a8f98;--line:#eceef1;background:#fff;color:var(--ink);color-scheme:light}
+:is(#apps,.card) .cui nav{flex:none}
+:is(#apps,.card) .cui nav .cuiMark{font-size:25px;font-weight:800;color:var(--cui);letter-spacing:0}
+:is(#apps,.card) .cui svg{width:20px;height:20px;flex:none}
+:is(#apps,.card) .cui nav svg{width:23px;height:23px}
+.cuiTabs{display:flex;flex:none;border-bottom:1px solid var(--line)}
+.cuiTabs button{display:flex;align-items:center;justify-content:center;gap:5px;flex:1;height:42px;font-size:15px;font-weight:560;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.cuiTabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.cuiTabs small{min-width:18px;padding:0 5px;border-radius:9px;background:#eceef1;color:#5f646d;font-size:11.5px;line-height:18px;font-weight:700}
+:is(#apps,.card) .cuiFeed{padding-bottom:30px}
+.cuiPost{display:flex;gap:11px;padding:14px 16px 8px;border-bottom:1px solid var(--line)}
+.cuiPost.about{background:linear-gradient(#fff6e6,#fff 75%)}
+.cuiFace{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:16px;font-weight:700;color:#fff;background:linear-gradient(145deg,hsl(var(--h) 72% 64%),hsl(calc(var(--h) + 28) 60% 42%));text-shadow:0 1px 2px #0003}
+.cuiBody{flex:1;min-width:0}
+.cuiOpen{display:block;width:100%}
+.cuiHead{display:flex;align-items:baseline;gap:6px;min-width:0}
+.cuiHead b{font-size:15px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;max-width:58%}
+.cuiHead span{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cuiHead time{margin-left:auto;padding-left:4px;font-size:13px;color:var(--muted);white-space:nowrap;flex:none}
+.cuiYou{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:2px 8px 2px 6px;border-radius:10px;background:#fde5c6;color:#934703;font-size:12px;font-weight:650}
+:is(#apps,.card) .cui .cuiYou svg{width:13px;height:13px}
+.cuiNear{display:block;margin-top:4px;font-size:12.5px;color:var(--cui);font-weight:560}
+.cuiText{display:block;margin-top:4px;font-size:15.5px;line-height:1.46;overflow-wrap:anywhere}
+.cuiText b{font-weight:600;color:#1769d6}
+:is(#apps,.card) a.cuiOpen{color:inherit;text-decoration:none}
+.cuiShot{display:block;width:62%;height:auto;aspect-ratio:3/4;margin-top:9px;border-radius:14px;border:1px solid #0000000f;background:#e9e7e2;object-fit:cover}
+:is(#apps,.card) .cui .cuiPost footer{display:flex;align-items:center;justify-content:flex-start;gap:18px;margin-top:6px;padding:0;color:#5f646d;font-size:13.5px}
+.cuiLike,.cuiMore{position:relative;display:inline-flex!important;align-items:center;gap:5px;min-height:32px}
+.cuiLike::before,.cuiMore::before{content:"";position:absolute;inset:-6px -12px}
+.cuiMore{margin-left:auto}
+.cuiLike[aria-pressed=true]{color:#ef4b2d}
+.cuiEmpty{padding:28px 16px;margin:0;text-align:center;color:var(--muted);font-size:14.5px}
+.cuiFresh{position:absolute;top:156px;left:50%;transform:translateX(-50%);z-index:2;padding:8px 16px;border-radius:18px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;box-shadow:0 6px 18px #0003;white-space:nowrap}
+.cuiFresh[hidden]{display:none}
+/* 新貼文 (cui.js compose): a tall sheet over the feed, the photos to add along its bottom. */
+.cuiWrite{--cui:#e07c0e}
+.cuiWrite.s393>.sheetCard{display:flex;flex-direction:column;height:calc(var(--logical-height,842px) - 64px - var(--keys,0px));background:#fff;padding-bottom:26px}
+.typing .cuiWrite.s393>.sheetCard{padding-bottom:4px}
+.cuiWrite nav{flex:none}
+.cuiWrite .scroll{flex:1;min-height:0;overflow:auto;scrollbar-width:none;overscroll-behavior:contain}
+.cuiDraft{display:flex;gap:11px;padding:10px 16px}
+.cuiDraft>div{flex:1;min-width:0}
+.cuiDraft b{font-size:16px;font-weight:650}
+.cuiDraft textarea{display:block;width:100%;min-height:26px;margin-top:3px;padding:0;border:0;outline:0;background:none;resize:none;overflow:hidden;font:17px/1.45 -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;color:#15161a;caret-color:#1769d6;user-select:text;-webkit-user-select:text}
+.cuiPick{position:relative;width:62%}
+.cuiPick img{display:block;width:100%;max-height:300px;object-fit:cover;border-radius:14px;margin-top:10px}
+.cuiPick button{position:absolute;top:2px;right:-6px;width:44px;height:44px;display:grid;place-items:center;color:#fff;--glyph:13px}
+.cuiPick button::before{content:'';position:absolute;inset:9px;border-radius:50%;background:#15161ac9}
+.cuiPick button svg{position:relative}
+.cuiAlbum{flex:none;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 16px}
+.cuiAlbum button{flex:none;width:64px;height:84px;border-radius:12px;overflow:hidden;background:#eceef1}
+.cuiAlbum img{display:block;width:100%;height:100%;object-fit:cover}
+/* Pictures of the others (cui-mine.js, 2026-12-30): what one might write and whose face is blurred, over the photos to add; who likes it, or asks for it to go. */
+.cuiIdeas{flex:none;display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 16px 0}
+.cuiIdeas:empty{display:none}
+.cuiIdeas button{flex:none;height:38px;padding:0 14px;border-radius:19px;background:#f1f2f4;color:#15161a;font-size:14.5px;white-space:nowrap}
+.cuiIdeas small{flex:none;font-size:12.5px;color:#5f646d;white-space:nowrap}
+.cuiIdeas .mask{display:inline-flex;align-items:center;gap:7px;font-weight:620}
+.cuiIdeas .mask::before{content:'';width:14px;height:14px;border-radius:3px;background:repeating-conic-gradient(#9aa0a8 0 25%,#d6d9dd 0 50%) 0 0/7px 7px}
+.cuiIdeas .mask[aria-pressed=true]{background:#15161a;color:#fff}
+.cuiIdeas .mask:disabled{opacity:1}
+.cuiFans{display:block;margin-top:8px;font-size:13px;color:#5f646d}
+.cuiFans b{font-weight:620;color:#15161a}
+.cuiAsk{margin-top:9px;padding:10px 12px;border-radius:12px;background:#f5f6f8;font-size:14px}
+.cuiAsk>div{display:flex;gap:8px;margin-top:8px}
+.cuiAsk button{height:36px;padding:0 14px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px #0000001f;font-size:14px;font-weight:600;color:#15161a}
+.toCui{position:absolute!important;top:14px;right:14px;display:flex!important;align-items:center;gap:8px;height:42px;padding:0 15px 0 8px;border-radius:21px;background:#171717b3;color:#fff;font-size:15px;font-weight:620;animation:shot .3s cubic-bezier(.2,.9,.3,1.2)}
+.toCui .appicon{flex:none;width:28px;height:28px;border-radius:7px}

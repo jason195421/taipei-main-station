@@ -1,0 +1,169 @@
+/* --inset: how far the row stands from the edge beside the raised phone, and what a caption leaves free on both sides for it (phone.css: --w). Upright 0: the
+   phone leaves the row free. */
+:root{--inset:calc(.716 * min(66vh,61vw,654px));--gap:10px;color-scheme:dark;--safe:max(18px,env(safe-area-inset-right));--base:max(20px,env(safe-area-inset-bottom));--edge:clamp(42px,5.8vh,54px);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",Arial,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+/* The handset parks outside the viewport. Hidden overflow can still scroll
+   to a focused button during the lift and carry the WebGL canvas with it. */
+html,body{position:fixed;inset:0;margin:0;overflow:hidden;overflow:clip;background:#10252c;color:white;user-select:none;-webkit-user-select:none;overscroll-behavior:none;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer;appearance:none;background:none;border:0;padding:0;display:grid;place-items:center;outline-offset:2px}
+button:active{filter:brightness(.79)}
+button:focus-visible{outline:2px solid #ffcc63}
+button[disabled]{opacity:.38;cursor:default}
+svg{display:block}
+#game{display:block;width:100vw;height:100vh;height:100dvh;outline:none;touch-action:none}
+#chair,#phone{touch-action:none;-webkit-touch-callout:none}
+#buttons svg,#utility svg{pointer-events:none}
+#buttons,#utility{position:absolute;right:var(--safe);bottom:var(--base);display:flex;gap:var(--gap);transition:opacity .22s}
+#utility{top:max(16px,env(safe-area-inset-top));bottom:auto;gap:8px}
+#utility button,#buttons button{width:var(--edge);height:var(--edge);border-radius:50%;color:white;background:rgba(15,25,30,.61);border:1px solid #fff4;box-shadow:0 3px 18px #0002;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#utility button{width:38px;height:38px}
+#buttons button:hover,#utility button:hover{background:#122125b8}
+#buttons #phone{background:#fdfbf5;color:#18353a}
+/* (2026-12-25, David: not so many colours) One rule for the row: dark glass; white for the phone and for whatever is on just now; red for the alarm and the
+   escalator's stop alone. */
+#buttons #chair.up,#buttons button[aria-pressed=true]{background:#fdfbf5;color:#18353a}
+#pad{position:absolute;left:max(23px,env(safe-area-inset-left));bottom:var(--base);width:112px;height:112px;border-radius:50%;border:1px solid #fffb;background:#091b2636;display:none;touch-action:none;box-shadow:0 0 20px #0001 inset}
+#stick{position:absolute;left:32px;top:32px;width:46px;height:46px;border-radius:50%;background:#fff7;border:1px solid #fffc;pointer-events:none}
+.ready.touch #pad{display:block}
+#loader{position:absolute;inset:0;background:#0a292f;display:grid;place-content:center;gap:29px;transition:opacity .4s}
+#loader div{display:flex;gap:16px;align-items:center}
+#loader h1{font-size:27px;letter-spacing:4px;margin:0}
+#loader small{display:block;font-size:11px;letter-spacing:4.6px;color:#7ed5c9;margin-top:5px}
+#loader progress{appearance:none;width:100%;height:3px;overflow:hidden;border:0;background:#ffffff24;border-radius:3px}
+#loader progress::-webkit-progress-bar{background:#ffffff24}
+#loader progress::-webkit-progress-value{background:#ffc541}
+#loader.error{z-index:9999}
+#loader.error progress,#loader [hidden],#loadStatus:empty{display:none}
+#loader>div{justify-content:center}
+#loadStatus{justify-self:center;text-wrap:balance;max-width:min(82vw,265px);text-align:center;font-size:14px;line-height:1.5;color:#bcece4;margin:0}
+#loadDetail{justify-self:center;max-width:min(82vw,290px);min-height:15px;margin:-14px 0 0;font-size:11px;line-height:15px;text-align:center;text-wrap:balance;overflow-wrap:anywhere;color:#bcece499;user-select:text}
+#loadDetail:empty{display:none}
+#retry{justify-self:center;min-height:44px;min-width:120px;background:#ffc541;color:#10252c;border-radius:8px;font-weight:600;touch-action:manipulation}
+/* (2026-12-30) On the loading picture (index.html): somebody of 換人 comes up at the bottom, or hangs head down from the top (.top), and says one line, in the white bubble of 上線,
+   its point at their mouth. Nothing above moves for it, and it is gone when there is something else to say or to press. LINE's button (#outside) has the place of #retry. */
+#outside{justify-self:center;box-sizing:border-box;display:grid;place-items:center;min-height:44px;padding:0 22px;border:1px solid #7ed5c999;border-radius:22px;font-size:14px;font-weight:600;color:#fff;text-decoration:none;white-space:nowrap;touch-action:manipulation}
+#within{--who:min(33vw,132px);--point:46px;position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:flex-start;gap:4px;padding:0 max(14px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));pointer-events:none}
+#within img{flex:none;align-self:flex-end;display:block;width:var(--who);height:calc(var(--who) * 1.344);animation:within-up .5s .25s cubic-bezier(.2,1.2,.4,1) backwards}
+#within p{position:relative;box-sizing:border-box;min-width:0;max-width:236px;margin:calc(var(--who) * .415 - var(--point) - 6px) 0 12px;padding:10px 14px;border-radius:17px;background:#fff;color:#111d21;font-size:16px;line-height:1.4;font-weight:700;white-space:pre-line;line-break:strict;transform-origin:0 calc(var(--point) + 6px);animation:within-pop .28s .7s cubic-bezier(.3,1.5,.5,1) backwards}
+#within p:before{content:"";position:absolute;left:-9px;top:var(--point);border:solid transparent;border-width:6px 11px 6px 0;border-right-color:#fff}
+#within small{display:inline-block;width:max-content;max-width:100%;margin:2px 10px 0 0;font-size:12px;font-weight:500;letter-spacing:0;color:#5b6a70;word-break:keep-all;text-wrap:balance}
+#within.top{top:0;bottom:auto}
+#within.top img{align-self:flex-start;rotate:180deg}
+#within.top p{margin-top:calc(var(--who) * .92 - var(--point) - 6px)}
+#loader.error #within,#loader.error #outside,#outside:has(~#retry:not([hidden])),#retry:not([hidden])~#within{display:none}
+@keyframes within-up{from{transform:translateY(100%)}}
+@keyframes within-pop{from{transform:scale(0);opacity:0}}
+@media(max-height:600px){#within p{max-width:378px;font-size:15px}}
+@media(orientation:landscape) and (max-height:560px){#within{--who:min(20vh,84px);--point:24px}#within.top{--point:32px}#within p{padding:7px 13px}}
+@media(max-height:420px){#within p{max-width:480px;font-size:14px;line-height:1.3;padding:6px 12px 7px}#within small{margin-top:0;font-size:11px}}
+@media(max-width:350px){#within p{font-size:14px;padding:9px 11px}}
+@media(max-height:360px){#within:not(.top){--who:56px;--point:16px;align-items:flex-end}#within:not(.top) p{margin:0 0 8px;padding:4px 12px 5px}#loader:has(#outside:not([hidden])){gap:15px}#within.top{--point:40px}}
+@media(prefers-reduced-motion:reduce){#within *{animation:none!important}}
+.ready #loader{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+@media(max-width:430px){.touch :is(#buttons,#duelChoice){--edge:39px;--gap:6px}}
+@media(orientation:portrait){:root{--inset:0px}}
+@media(orientation:landscape) and (max-height:560px){:root{--inset:calc(.524 * 75dvh + 66px)}}
+
+/* Breakfast, in the same thumb reach as the phone (ordered on the phone since 2026-12-18: 快到了). */
+#bite{touch-action:none;-webkit-touch-callout:none}
+/* (2026-12-26, David: one text style, on the top, as when walking in the station) Every word over the picture stands in this one pill. */
+#captions,#notice,.showLine,.duelHint{position:absolute;z-index:2;top:max(64px,11vh);left:50%;transform:translateX(-50%);box-sizing:border-box;width:max-content;max-width:min(86vw,calc(100vw - 132px));margin:0;background:#111d21d9;color:#fff;border-radius:17px;padding:9px 16px;
+ font-size:clamp(14px,2.2vh,18px);line-height:1.3;font-weight:600;letter-spacing:normal;text-align:center;text-shadow:none;box-shadow:none;pointer-events:none;white-space:pre-line;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+/* (2026-12-26) As wide as there is room beside a raised phone, whether it is up or not: so no line breaks anew when it comes. */
+#captions,#notice{max-width:min(86vw,calc(100vw - 132px),calc(100vw - 2 * var(--inset) - 20px))}
+#captions:empty,#notice:empty,.showLine:empty,.duelHint:empty{display:none}
+#bite{z-index:2;padding:13px 22px;border-radius:28px;font-weight:650;color:#123035;background:linear-gradient(to right,#b9c4c4 calc(var(--step,0) * 100%),#fdfbf5 0);box-shadow:0 2px 18px #0003}
+#bite.held,#toss.held{box-shadow:0 0 0 2px white,0 3px 12px #0003}
+#bite[hidden],.raised #bite,body:not(.ready) :is(#buttons,#utility){display:none}
+@media(max-width:440px){.touch #buttons #phone{flex-shrink:0}}
+/* (live/escort.ts) While the 站務員 has one by the collar there is nothing to press. */
+body.taken :is(#buttons,#pad,#utility){opacity:0;pointer-events:none}
+body.taken :is(#buttons,#utility) button{pointer-events:none}
+canvas.over-ad{cursor:pointer}
+body.aiming:after{content:"";position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:6px;height:6px;border-radius:50%;box-shadow:0 0 0 1px #0009,0 0 3px #0005;background:#fff;pointer-events:none}
+
+[hidden],#chair span,#chair:not(.up) .stand,#volume.off .waves,body.onboard.aiming:after,body.raised.aiming:after{display:none!important}
+#volume.off .quiet{display:block!important}
+#volume:not(.off) .quiet{display:none!important}
+#utility{z-index:3}
+#loader{z-index:4}
+#notice{z-index:3}
+#game{cursor:grab}
+#pad{pointer-events:none}
+.rideBtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9;pointer-events:none}
+#buttons{pointer-events:none;align-items:center}
+#buttons button{pointer-events:auto}
+#phoneIcon{display:grid;pointer-events:none}
+#bite span{pointer-events:none}
+#bite.busy{opacity:.84}
+@media(max-height:490px){#pad{transform:scale(.84);transform-origin:left bottom}}
+@media(prefers-reduced-motion:reduce){#loader,#pad{transition:none!important}}
+/* Keep a small sight only while the pointer is captured in the car. */
+body.ready.locked.onboard:not(.raised)::before{content:"";position:fixed;z-index:1;left:50%;top:50%;width:5px;height:5px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1px #1021308c;background:#ffffffdc;pointer-events:none}
+@media(max-width:410px){
+ .touch :is(#buttons,#duelChoice){--safe:max(11px,env(safe-area-inset-right))}
+ .touch #pad{left:max(11px,env(safe-area-inset-left));transform-origin:left bottom;transform:scale(.86)}
+}
+
+/* Room for both a thumb and the neighbouring phone button on compact displays. */
+body:not(.raised) #buttons:has(:is(#dance,#drum):not([hidden])) :is(#dance,#drum,#phone){
+ width:max(44px,var(--edge));height:max(44px,var(--edge))
+}
+
+/* (2026-12-18) Throwing breakfast: the button and its aim mark at the screen centre (red on a rider in range). */
+body.tossing:after{content:"";position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;border:2px solid #fffd;box-shadow:0 0 0 1px #0007,inset 0 0 0 1px #0005;pointer-events:none;z-index:3}
+body.tossing.tossTarget:after{border-color:#ff5a4e;width:18px;height:18px}
+body.raised.tossing:after{display:none}
+/* (2026-12-18) One row: the eat button (a mouth) sits beside the throw button (a figure winding up, with its
+   throw line). While food is in hand both keep their slots, also while one is hidden mid-bite or once only the
+   empty is left, so neither moves under a finger. */
+#eat{display:flex;gap:inherit;align-items:center}
+/* (2026-12-18) The row, right-aligned: [seat][alarm] [mouth][throw] [spray][throw it][take / put back] [phone]. The
+   pair's slots are reserved from the order to the throw (station.js eatSlots), so the seat and the alarm, which can
+   come and go mid-meal, never push the pair and the pair never pushes them; an unavailable one is only invisible.
+   The fire extinguisher's buttons (src/player/extinguisher.css) are offered only to empty hands with no breakfast
+   coming. No button shrinks, the row never wraps. */
+#buttons>#eat{order:1}
+#buttons>#phone{order:2;position:relative}
+#buttons>*,#eat>*{flex-shrink:0;transition:opacity .2s,visibility .2s,display .2s allow-discrete}
+/* (2026-12-26) Everybody has their place in the row (src/dock.ts), comes up there and fades there; nobody moves. */
+#buttons>*{position:absolute!important;bottom:0;right:calc(var(--at,0) * (var(--edge) + var(--gap)))}
+/* (2026-12-30) Upright on a phone the seventh stood on the stick (before the train's intercom with the betel cup in the hand): from there on they stand above, from the right again. */
+@media(max-width:430px){.touch #buttons>*{--above:clamp(0,var(--at,0) - 5,1);bottom:calc(var(--above) * (var(--edge) + var(--gap)));right:calc((var(--at,0) - 6 * var(--above)) * (var(--edge) + var(--gap)))}}
+#buttons>[hidden],#eat>[hidden],#buttons.swapping>:not(#phone){opacity:0!important;pointer-events:none!important}
+@starting-style{#buttons>*,#eat>*{opacity:0}}
+.raised #buttons{transform:translateX(calc(-1 * var(--inset)))}
+body:not(.eatSlots) #eat,.raised #eat{display:none;opacity:0}
+.eatSlots #eat>:is(#bite,#toss)[hidden]{display:grid!important;visibility:hidden;pointer-events:none}
+#buttons #bite,#buttons #bite:hover{padding:0;color:#123035;background:linear-gradient(to right,#b9c4c4 calc(var(--step,0) * 100%),#fdfbf5 0);backdrop-filter:none;-webkit-backdrop-filter:none}
+#buttons #bite svg{width:26px;height:26px}
+.rideBtn svg .fill{fill:currentColor;stroke:none}
+.rideBtn svg .arc{stroke-dasharray:1.3 2.2;stroke-width:1.7}
+#testEdition{
+ position:fixed;z-index:10000;top:max(10px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));
+ padding:4px 8px;border:1px solid #ffe29596;border-radius:6px;background:#10242ee8;color:#ffe099;
+ font:750 12px/1.2 -apple-system,"PingFang TC","Noto Sans TC",sans-serif;letter-spacing:.08em;pointer-events:none;
+ box-shadow:0 1px 5px #0003
+}
+/* (2026-12-25) In a fight the top belongs to the two bars. */
+body.duelFight #testEdition{top:auto;bottom:max(3px,calc(env(safe-area-inset-bottom) - 20px));left:50%;transform:translateX(-50%);padding:1px 6px;font-size:9px}
+@media(max-width:805px) and (orientation:portrait){
+ body.drumming #drumPlay,body.dancing #dancePlay{top:max(42px,calc(env(safe-area-inset-top) + 31px))}
+ body:is(.drumming,.dancing):not(.raised) #utility{top:auto;bottom:var(--base);left:max(12px,env(safe-area-inset-left));right:auto}
+}
+@media(max-width:360px){
+ #testEdition{padding:4px 6px;font-size:11px}
+}
+
+/* (2026-12-30, David: keyboard shortcut labels at the top right of each action button) What to press, on every button, for whoever plays with keys: with the mouse caught
+   nothing can be pointed at. It is the button's own aria-keyshortcuts, so what stands there is what works. Not on a screen one touches (.touch: tools/station.js byHand). How
+   many are left, and news on the phone, are at the left then. */
+#eat>button,#utility button{position:relative}
+body:not(.touch) :is(#buttons,#utility,#memorialRow) button[aria-keyshortcuts]::before{
+ content:attr(aria-keyshortcuts);display:block;position:absolute;left:auto;right:-5px;top:-6px;width:auto;height:18px;min-width:18px;padding:0 4px;box-sizing:border-box;border:1px solid #fff;border-radius:5px;
+ background:#101820;color:#fff;font:700 11px/16px system-ui,-apple-system,sans-serif;letter-spacing:0;text-align:center;white-space:nowrap;box-shadow:none;pointer-events:none}
+body:not(.touch) #buttons #phone::before{content:'P'!important}
+body:not(.touch) #buttons :is(#snowball,#betel,#phone[data-cui],[data-left])::after{right:auto;left:-4px}
+body:not(.touch) #buttons #phone[data-food]:not([data-cui])::after{content:'';position:absolute;top:-2px;left:-2px;width:12px;height:12px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 2px #fdfbf5;pointer-events:none}
+/* A caught mouse points at the middle of the picture: there is a dot, on foot as well. */
+body.ready.locked:not(.raised,.aiming,.tossing,.onboard,.showing)::before{content:"";position:fixed;z-index:1;left:50%;top:50%;width:4px;height:4px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1px #1021307a;background:#ffffffc8;pointer-events:none}

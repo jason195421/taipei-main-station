@@ -1,0 +1,1 @@
+import{gu as e}from"./index-DW9uhtBW.js";var t={tall:{at:[.066,-.15,.355],turn:[-14,0,10]},wide:{at:[.158,-.118,.37],turn:[-14,0,12]}},n=(t,n,r,i=-1)=>r>2?n<-32:e(t,n,i,25);export{n,t};

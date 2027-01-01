@@ -1,0 +1,247 @@
+/* The handset's system (2026-12-22): windows and the app switcher, pages, sheets, menus, the status bar with its island,
+   notifications, the lock screen and the keyboard. The scripts of the same names move them on springs (motion.js), so
+   there are no transitions on anything that moves. 393 points wide, scaled to the screen. */
+#deck{position:absolute;inset:0;z-index:1;pointer-events:none}
+#deck.front{z-index:3}
+#deck.front .viewer :is(.over,.thumbnails){opacity:0;transition:opacity .12s}
+#deck.open{z-index:3;pointer-events:auto;cursor:default}
+.card{inset:0 auto auto 0;width:100%;height:100%;will-change:transform}
+.card>*{pointer-events:none}
+.shade{position:absolute;inset:0;transform-origin:0 0;border-radius:10.4cqw;box-shadow:0 0 34px #0000004d;pointer-events:none}
+.face{position:absolute;left:0;top:0;width:64px;height:64px;z-index:3;transform-origin:0 0;pointer-events:none;overflow:hidden;display:grid;align-items:center}
+.face .appicon{border-radius:0;background:none!important}
+.face>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:0;top:0;height:30px;transform-origin:0 0;display:flex;align-items:center;gap:8px;font:500 15px/1 -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;white-space:nowrap;pointer-events:none;text-shadow:0 1px 3px #0007}
+.tag .appicon{width:30px;height:30px}
+/* A page on its way in or out. The one underneath is dimmed. */
+.layer{position:absolute;inset:0;overflow:hidden;overflow:clip;pointer-events:none}
+.turning>.stack:not(.viewer),.turning>.layer:not(:has(>.viewer)){box-shadow:-10px 0 26px #0000002b;border-radius:10.4cqw 0 0 10.4cqw}
+.turning>*::after{content:'';position:absolute;inset:0;z-index:9;background:#000;opacity:var(--shade,0);pointer-events:none}
+/* Search over the home screen. */
+#apps.spot{background:#0a11207a}
+#apps.spot .stack{background:none}
+
+/* --- Sheets --- */
+.scrim{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-end;background:rgb(6 8 14/calc(.34*var(--dim,0)))}
+.scrim.leaving{pointer-events:none}
+.sheetCard{flex:none;width:100%;will-change:translate}
+.s393{padding-bottom:calc(var(--keys,0px)*var(--screen-scale,1))}
+.s393>.sheetCard{position:relative;width:393px;transform:scale(var(--screen-scale,1));transform-origin:0 100%;padding:10px 0 34px;border-radius:34px 34px 0 0;background:#f4f4f6;color:#15151a;font:17px/1.3 -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;letter-spacing:-.2px}
+.typing .s393>.sheetCard{padding-bottom:10px}
+/* Past its height a sheet stretches; there is more of it below the screen. */
+.sheetCard::after{content:'';position:absolute;left:0;right:0;top:calc(100% - 1px);height:140px;background:inherit}
+.s393 svg{width:var(--glyph,22px);height:var(--glyph,22px)}
+.s393 nav{display:grid;grid-template-columns:72px 1fr 72px;align-items:center;min-height:48px;padding:0 12px;text-align:center}
+.s393 nav b{font-weight:640}
+.s393 .plain{height:44px;font-size:17px;color:#1769d6}
+.s393 .plain:last-child{font-weight:640}
+.s393 .plain:disabled{color:#a7abb3}
+.sheetMenu>.sheetCard{margin:0;background:none;padding:0 8px 24px}
+.sheetMenu>.sheetCard::after{display:none}
+.sheetMenu strong,.sheetMenu>div>small{display:block;text-align:center;background:#f4f4f6;font-size:15px;font-weight:600;color:#6c6f77}
+.sheetMenu strong{padding:15px 20px 4px;border-radius:26px 26px 0 0}
+.sheetMenu>div>small{padding:0 20px 13px;font-weight:400}
+.sheetMenu>div>small:empty{padding:0 0 9px}
+.sheetMenu section{background:#f4f4f6;border-radius:0 0 26px 26px;overflow:hidden}
+.sheetMenu button{display:block;width:100%;height:56px;font-size:18px;color:#1769d6}
+.sheetMenu section button{border-top:1px solid #0000001a}
+.sheetMenu button.red{color:#e0332a}
+.sheetMenu>div>button{margin-top:8px;border-radius:26px;background:#fff;font-weight:640}
+.sheetMenu button:active,.sheetMenu button.pressed{background:#e2e3e8}
+.shareSheet header{display:flex;align-items:center;gap:12px;padding:8px 18px 14px}
+.shareSheet header img{width:46px;height:46px;border-radius:9px;object-fit:cover}
+.shareSheet header span{flex:1;min-width:0}
+.shareSheet header b{display:block;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shareSheet header small{font-size:13px;color:#6c6f77}
+.shareSheet header .round{width:34px;height:34px;border-radius:50%;background:#e3e4e9;display:grid;place-items:center;--glyph:15px}
+.shareApps{display:flex;gap:18px;padding:14px 20px;border-top:1px solid #00000014}
+.shareApps button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px}
+.shareApps .appicon svg{width:100%;height:100%}
+.shareSheet section{margin:4px 16px 0;border-radius:22px;background:#fff;overflow:hidden}
+.shareSheet section button{display:flex;align-items:center;justify-content:space-between;width:100%;height:52px;padding:0 16px;font-size:17px}
+.shareSheet section button+button{border-top:1px solid #00000014}
+.shareSheet section button:active{background:#e8e9ee}
+
+/* --- Holding --- */
+.holdLayer{position:absolute;inset:0;z-index:8;background:rgb(6 8 14/calc(.22*var(--o,0)))}
+.lift{position:absolute;width:64px;height:64px;transform-origin:0 0;transform:scale(var(--k,1));filter:drop-shadow(0 8px 14px rgb(0 0 0/calc(.4*var(--o,0))))}
+.lift .appicon{scale:calc(1 + .07*var(--o,0))}
+.holdList{position:absolute;width:250px;padding:7px 0;border-radius:28px;background:#f6f7fae8;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);color:#15151a;opacity:var(--o,0);box-shadow:0 14px 44px #00000045;font:17px/1 -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;letter-spacing:-.2px;overflow:hidden}
+.holdList button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;height:43px;padding:0 20px;font-size:17px}
+.holdList svg{width:21px;height:21px;flex:none}
+.holdList .red{color:#e0332a}
+.holdList .hot,.holdList button:active{background:#0000001a}
+.pressed{--lit:1}
+
+/* --- Status bar and Dynamic Island --- */
+#status{position:absolute;top:0;left:0;z-index:7;width:393px;height:54px;transform:scale(var(--screen-scale,1));transform-origin:0 0;pointer-events:none;color:#fff;font:600 17px/1 -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;letter-spacing:-.3px}
+#status>b{position:absolute;left:0;top:0;width:133px;height:59px;line-height:59px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+#quick{position:absolute;right:0;top:0;width:133px;height:59px;display:flex;align-items:center;justify-content:center;gap:6px;pointer-events:auto;touch-action:none}
+#hand #quick{font-size:13px}
+#quick svg{display:block;flex:none}
+#quick .bars{width:19px;height:14px}
+#quick .wifi{width:18px;height:14px}
+#quick .net{display:grid;font-weight:600}
+.batt{position:relative;display:grid;place-items:center;width:27px;height:14px;border-radius:4.6px;overflow:hidden}
+.batt::before{content:'';position:absolute;inset:0;background:currentColor;opacity:.36}
+.batt i{position:absolute;left:0;top:0;bottom:0;width:var(--level,80%);background:currentColor}
+.batt.low i{background:#ff453a}
+.batt b{position:relative;font-size:11.5px;font-weight:700;letter-spacing:-.4px;color:#fff;mix-blend-mode:normal}
+#status{--on-batt:#15151a}
+#status>b,#quick{transition:translate .3s cubic-bezier(.2,.8,.2,1),opacity .2s}
+#status:has(#island.on)>b{translate:-10px}
+#status:has(#island.on) #quick{translate:13px}
+#quick :is(.bars,.net){transition:opacity .2s}
+#status:has(#island2.on) :is(.bars,.net){opacity:0}
+#status:has(#island.tell b)>b,#status:has(#island.tell b) #quick,#status:has(#island.wide)>b,#status:has(#island.wide) #quick{opacity:0}
+.batt b{color:var(--on-batt)}
+#display:has(#apps.active :is(.paper,.voyager)) #status{color:#17171c;--on-batt:#fff}
+#display:has(#apps.active .stack.food) #status{color:#101114;--on-batt:#fff}
+#surface #display:is(.covered,:has(#controls:not([hidden])),:has(#call:not([hidden])),:has(#apps.active:not(.turning) .viewer),:has(#apps.active .torchApp)) #status{color:#fff;--on-batt:#15151a}
+#surface #display.lifted.lifted.lifted #status{color:#fff;--on-batt:#15151a}
+#display.decked #status>b,#display.decked #quick{opacity:0}
+#display.covered #status>b{opacity:0}
+#display:has(.viewer.bare) #status{opacity:0}
+#island,#island2{position:absolute;top:11px;background:#000;font-style:normal;color:#fff}
+#island{left:50%;width:126px;height:36.5px;border-radius:18.3px;transform:translateX(-50%);overflow:hidden}
+#island.on{pointer-events:auto;cursor:pointer;touch-action:none}
+#island>em{position:absolute;top:12px;left:calc(50% + 34px);width:13px;height:13px;border-radius:50%;background:radial-gradient(ellipse at 62% 40%,#1d2440,#04050d 62%)}
+#island.wide>em{opacity:0}
+#island :is(.lead,.trail){position:absolute;top:0;height:36.5px;width:var(--wing,48px);display:flex;align-items:center;justify-content:center;gap:4px;font-size:14px;font-weight:600;letter-spacing:-.2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#island .lead{left:3px}
+#island .trail{right:3px}
+#island:not(.on) :is(.lead,.trail),#island.wide :is(.lead,.trail){visibility:hidden}
+#island svg{width:21px;height:21px}
+#island .lead :is(img,.appicon){width:24px;height:24px;border-radius:7px;object-fit:cover}
+#island .appicon svg{width:100%;height:100%}
+#island.green{color:#43d86b}#island.amber .trail{color:#ffc23a}#island.orange{color:#ff9f2e}
+#island.tell .low{width:28px;height:14px;color:#ff5c50}
+.eq{display:flex;align-items:center;gap:2px;height:16px}
+.eq i{width:3px;height:100%;border-radius:2px;background:#fff;transform-origin:50% 50%;animation:eq .9s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.45s;animation-duration:.7s}.eq i:nth-child(3){animation-delay:-.2s;animation-duration:1.1s}.eq i:nth-child(4){animation-delay:-.6s}
+@keyframes eq{from{transform:scaleY(.22)}to{transform:scaleY(.95)}}
+/* A longer pill: as on a real one the signal bars make room. */
+#status:has(#island.bus) .bars{opacity:0}
+#island.bus{color:#fff}#island.bus :is(.lead,.trail){font-size:13.5px}#island.bus .trail{color:#55dcb9}#island.bus.near .trail{color:#ff6b5e}
+.ring{fill:none;stroke-width:3.4;stroke-linecap:round;stroke:currentColor;transform:rotate(-90deg)}
+.ring circle:first-child{opacity:.3}
+#island .big{position:absolute;inset:0;padding:16px 22px;display:none;font-weight:500}
+#island.wide .big{display:block}
+.run{display:flex;flex-direction:column;gap:5px;padding-top:4px}
+.run span{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600}
+.run .appicon{width:28px;height:28px;border-radius:8px}
+.run small{font-size:14px;color:#ffffffb8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.run u{height:5px;border-radius:3px;background:#ffffff33;overflow:hidden;margin-top:4px}
+.run u i{display:block;height:100%;width:var(--at);background:#ffc23a;border-radius:3px}
+.timing{display:flex;align-items:center;justify-content:space-between;height:100%}
+.timing small{display:block;font-size:14px;color:#ff9f2e}
+.timing b{font-size:32px;font-weight:300;font-variant-numeric:tabular-nums}
+.timing button{width:46px;height:46px;border-radius:50%;background:#ffffff2e;display:grid;place-items:center}
+.song{display:flex;align-items:center;gap:13px}
+.song img{width:56px;height:56px;border-radius:13px;object-fit:cover}
+.song b{display:block;font-size:17px;font-weight:600}
+.song small{font-size:14px;color:#ffffffa6}
+#island .keys{display:flex;justify-content:center;gap:42px;margin-top:9px}
+#island .keys button{width:44px;height:44px;display:grid;place-items:center}
+#island .keys svg{width:27px;height:27px}
+#island .keys button:first-child svg{transform:rotate(180deg)}
+#island2{width:36.5px;height:36.5px;border-radius:50%;display:grid;place-items:center;opacity:var(--m,0);transform:translateX(calc(-30px*(1 - var(--m,0)))) scale(calc(.5 + .5*var(--m,0)));pointer-events:none}
+#island2.on{pointer-events:auto;cursor:pointer}
+#island2 svg{width:21px;height:21px}
+#island2 :is(img,.appicon){width:24px;height:24px;border-radius:50%}
+
+/* --- Notifications: one banner, for every app --- */
+#foodPush{position:absolute;z-index:8;top:0;left:0;width:393px;height:0;transform:scale(var(--screen-scale,1));transform-origin:0 0;pointer-events:none}
+#foodPush[hidden]{display:none}
+.fpBox{position:absolute;top:56px;left:8px;width:377px;transition:top .22s;pointer-events:auto;touch-action:none;will-change:transform}
+.fpBox.under{top:116px}
+.fpCard,.coverList article>button{display:flex;align-items:center;gap:11px;width:100%;min-height:68px;padding:12px 16px 12px 13px;border-radius:25px;background:#f7f7f9;color:#17171c;text-align:left;font:16px/1.35 -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;letter-spacing:-.2px;box-shadow:0 8px 26px #0003}
+.fpBox .appicon,.coverList .appicon{width:40px;height:40px;border-radius:10px}
+.fpText,.coverList article button>span:last-child{flex:1;min-width:0}
+.fpText b,.coverList article b{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:15px;font-weight:640}
+.fpText small,.coverList article small{font-size:13px;font-weight:400;color:#6c6f77}
+.fpShot{width:46px;height:54px;margin:-4px 0;border-radius:10px;object-fit:cover;flex:none}
+.fpText b+span,.coverList article b+span{display:block;font-size:15px;text-wrap:pretty}
+
+/* --- Lock screen --- */
+#cover{position:absolute;inset:0;z-index:4;overflow:hidden;background:#0b1424 center/cover no-repeat;border-radius:0 0 calc(11cqw*min(1,var(--away,0)*8)) calc(11cqw*min(1,var(--away,0)*8));will-change:transform;touch-action:none}
+#cover[hidden]{display:none}
+.sheen{position:absolute;inset:0;background:linear-gradient(#0a12253d,#0a122500 34%,#0a122500 70%,#0a122559)}
+.face393{position:absolute;left:0;top:0;width:393px;height:var(--logical-height,842px);transform:scale(var(--screen-scale,1));transform-origin:0 0;display:flex;flex-direction:column;font:16px/1.3 -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;letter-spacing:-.2px;color:#fff}
+.coverTop{flex:none;display:flex;flex-direction:column;align-items:center;padding-top:62px;text-shadow:0 1px 14px #0004}
+.coverTop svg{width:21px;height:21px;margin-bottom:9px}
+.coverDate{font-size:20px;font-weight:600}
+.coverTime{font-size:98px;font-weight:600;line-height:1;letter-spacing:-3.6px;font-variant-numeric:tabular-nums}
+.coverList{flex:1;min-height:0;overflow:auto;padding:26px 12px 8px;scrollbar-width:none;touch-action:none}
+.coverList header{display:flex;align-items:center;justify-content:space-between;padding:0 8px 10px}
+.coverList header b{font-size:19px;font-weight:640}
+.coverList header button{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ffffff38}
+.coverList header svg{width:13px;height:13px;stroke-width:2.6}
+.coverList article{margin-bottom:8px}
+.coverKeys{flex:none;display:flex;justify-content:space-between;padding:0 44px 44px}
+.coverKeys button{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#0f172a70;color:#fff}
+.coverKeys svg{width:25px;height:25px}
+.coverKeys [aria-pressed=true]{background:#fff;color:#17171c}
+/* The side button. */
+#dark{position:absolute;inset:0;z-index:20;display:block;background:#020204;opacity:0;transition:opacity .16s}
+#dark.on{opacity:1;transition-duration:.13s}
+#dark[hidden]{display:none}
+#hud{position:absolute;z-index:10;left:2.4cqw;top:26%;width:3cqw;height:33cqw;border-radius:2cqw;overflow:hidden;background:#40444f;opacity:0;translate:-6cqw 0;transition:opacity .22s,translate .3s cubic-bezier(.2,.9,.25,1);pointer-events:none;box-shadow:0 0 0 .3cqw #0002}
+#hud.on{opacity:1;translate:0}
+#hud i{position:absolute;inset:auto 0 0;height:var(--v,50%);background:#fff}
+/* The tubes overhead in the glass (glass.js): plain on a dark screen, next to nothing on a lit one. */
+#glass{position:absolute;inset:0;width:100%;height:100%;z-index:30;opacity:.1;pointer-events:none;transition:opacity .2s}
+#surface:has(#dark.on) #glass{opacity:.36}
+.caseKey::before{content:'';position:absolute;top:4%;bottom:4%;width:9%;border-radius:2px;background:#000;opacity:0;transition:opacity .08s}
+#volUp::before,#volDown::before{left:46%}#sideKey::before{left:41%}
+.caseKey:active::before{opacity:.6}
+.caseKey{position:absolute;width:6%;touch-action:manipulation;z-index:3}
+.raised #hand:not(.dipped) .caseKey{pointer-events:auto}
+#volUp{left:11%;top:13.6%;height:7.6%}
+#volDown{left:11%;top:21.8%;height:7.6%}
+#sideKey{left:67.4%;top:17.6%;height:10.4%}
+
+/* --- Keyboard --- */
+#keys{--key:#fff;--mod:#abb1bc;--bed:#d3d6dc;--word:#17171c;position:absolute;left:0;bottom:0;z-index:3;width:393px;scale:var(--screen-scale,1);transform-origin:0 100%;padding-bottom:30px;border-radius:26px 26px 0 0;background:var(--bed);color:var(--word);font:23px/1 -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;letter-spacing:0;touch-action:none;will-change:transform}
+#keys[hidden]{display:none}
+#display:has(#apps.spot) #keys{--key:#6b6f79;--mod:#454953;--bed:#24272f;--word:#fff}
+.picks{display:flex;height:44px;overflow-x:auto;scrollbar-width:none;padding:0 6px;align-items:center}
+.picks button{flex:none;height:36px;min-width:42px;padding:0 13px;border-radius:12px;font-size:20px}
+.picks .first{background:#ffffff8c}
+#keys .rows>div{display:flex;justify-content:center;gap:6px;padding:0 3px}
+#keys .rows>div{height:54px;align-items:center}
+#keys .rows button{position:relative;display:grid;place-items:center;flex:none;width:33.2px;height:43px;border-radius:8.5px;background:var(--key);box-shadow:0 1px 0 #0003;font-size:23px}
+#keys.zh .rows>div:not(.base){height:43px;gap:4.6px}
+#keys.zh .rows>div:not(.base) button{width:30.6px;height:37px;font-size:19px}
+#keys .rows .grey{background:var(--mod)}
+#keys .kdel,#keys .kmod{width:43px}
+#keys .rows .kmod{font-size:16px}
+#keys:is(.num,.sym) .rows>div:nth-child(3) button:not(.grey){width:39px}
+#keys svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#keys svg.full{fill:currentColor}
+#keys .rows .base{margin-top:3px;height:50px}
+#keys .rows .base button{font-size:16px;width:46px}
+#keys .rows .base [data-k=space]{flex:1;width:auto}
+#keys .rows .base [data-k=enter]{width:92px}
+#keys .rows .base .go{background:#1769d6;color:#fff}
+#keys button.down{background:var(--mod)}
+#keys button.grey.down{background:var(--key)}
+/* The letter you are on, above the finger. */
+#keys .rows button.down[data-pop]:not([data-pop=""])::before{content:attr(data-pop);position:absolute;left:50%;bottom:calc(100% - 3px);transform:translateX(-50%);width:50px;height:52px;border-radius:13px;background:var(--key);color:var(--word);box-shadow:0 3px 12px #0004;font-size:32px;line-height:52px;text-align:center;z-index:2}
+#editMenu{position:absolute;z-index:8;display:flex;height:42px;border-radius:21px;overflow:hidden;background:#24262d;color:#fff;transform:scale(var(--screen-scale,1));transform-origin:0 0;font:15px/42px -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;box-shadow:0 6px 20px #0004}
+#editMenu[hidden]{display:none}
+#editMenu button{padding:0 16px;font-size:15px;white-space:nowrap}
+#editMenu button+button{border-left:1px solid #ffffff2b}
+#editMenu button:active{background:#ffffff26}
+
+/* --- Pull to refresh, and rows pulled aside --- */
+.spin{position:absolute;left:50%;width:28px;height:28px;margin:10px 0 0 -14px;opacity:var(--p,0);transform:rotate(calc(var(--p,0)*120deg));color:#80848c;pointer-events:none}
+.spin svg,:is(#apps,.card) .ios .spin svg{width:28px;height:28px;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;fill:none}
+.spin path{opacity:calc(.25 + .09*var(--n))}
+.spin.going{opacity:1;animation:spin .9s steps(8) infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.aside{position:relative;z-index:1}
+.rowRed{position:absolute;right:0;z-index:0;overflow:hidden;background:#e0332a;color:#fff;text-align:center}
+.rowRed span{position:absolute;left:0;top:0;bottom:0;width:82px;display:grid;place-items:center;font-size:16px}
+@media(prefers-reduced-motion:reduce){.eq i,.spin.going{animation:none}#hud,#dark{transition:none}}
+#display img.lost{content:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E");background:#8080802e}

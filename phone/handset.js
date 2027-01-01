@@ -1,0 +1,2 @@
+// Where the takes lie in sound/handset.m4a: [from, seconds]. Written by tools/sounds/kit.py.
+export const takes={"tap":[[0.3,0.1],[0.48,0.1],[0.66,0.1]],"key":[[0.84,0.06],[0.98,0.06],[1.12,0.06]],"button":[[1.26,0.28]],"shutter":[[1.62,0.24]],"sleeve-up":[[1.94,0.62],[2.64,0.56],[3.28,0.5]],"sleeve-down":[[3.86,0.45],[4.39,0.5],[4.97,0.48]],"hum":[[5.53,0.45],[6.06,0.4]],"alarm":[[6.54,1.45]],"line":[[8.07,1.0]],"bell":[[9.15,1.7]]}

@@ -1,0 +1,116 @@
+/* 快到了, the delivery app, in the handset's canvas (393 px wide). (2026-12-29, David: "the app has to be more modern, don't use boring egg like
+   illustration": the drawn market bag and parachutes of its first hour are gone.) Nothing is drawn: heavy type (black.woff2, tools/delivery-art/face.py),
+   blocks of plain colour and on them the things themselves, rendered from the game's models.
+   White, black --ink for whatever one presses, one colour of its own --hot (the icon, the name, what waits at the bottom); all other colour comes from the blocks (--tone,
+   delivery.js tones; words on a dark one are --on). --muted is ≥ 4.5:1 on white and on --tint. Side margins 16 px, blocks 8 px apart, every control
+   ≥ 44 × 44 px. On a folding phone held sideways the whole screen is half as large: nothing under 14 px. */
+@font-face{font-family:Dao;src:url(delivery/black.woff2) format("woff2");font-weight:900;font-display:swap}
+:is(#apps,.card) .stack.food{--hot:#ff4a2b;--ink:#101114;--muted:#5d6069;--tint:#f2f2f4;--safe-bottom:34px;--heavy:Dao,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  background:#fff;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.4;letter-spacing:normal;line-break:strict;color-scheme:light;padding-bottom:0}
+:is(#apps,.card) .food svg{width:var(--glyph,22px);height:var(--glyph,22px);flex:none}
+:is(#apps,.card) .food s{color:var(--muted);font-weight:500;font-size:14px;margin-left:6px}
+:is(#apps,.card) .food :is(h1,h2,legend){font-family:var(--heavy);font-weight:900}
+.food :where(h2,p){margin:0}
+:is(#apps,.card) .food button{transition:transform .16s cubic-bezier(.2,.8,.3,1)}
+:is(#apps,.card) .food button:active{transform:scale(.965)}
+:is(#apps,.card) .food button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* Match the specificity of the shared :is(#apps,.card) .ios button rule. The handset
+   scales the entire 393-point canvas, including spacing and hit areas. */
+:is(#apps,.card) .food .dMain{font-size:19px}
+:is(#apps,.card) .food .dSmall{font-size:16px}
+:is(#apps,.card) .food :is(.dMain,.dSmall,.dOpt){white-space:nowrap}
+:is(#apps,.card) .food img{object-fit:cover;background-color:var(--tint)}
+:is(#apps,.card) .food img.dUnavailable{background:var(--tint);object-fit:scale-down;color:transparent;font-size:0;padding:16px;box-sizing:border-box}
+/* The name, leaning forward. */
+:is(#apps,.card) .food .dWord{margin:0;color:var(--hot);line-height:1}
+.dWord b{display:inline-block;font-weight:900;letter-spacing:-.05em;transform:skewX(-9deg);transform-origin:0 100%}
+:is(#apps,.card) .food :is(.dClose,.dSack .round){background:#fff;color:var(--ink)}
+:is(#apps,.card) .food .dClose{width:48px;height:48px;border-radius:24px}
+.dPad{padding:0 16px}
+.dRail{display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;gap:8px;padding:0 16px}
+.dRail::-webkit-scrollbar{display:none}
+.dRail>*{flex:none}
+:is(#apps,.card) .food .dBody{padding-bottom:48px}
+/* (Room for what stands at the bottom.) */
+:is(#apps,.card) .stack.food:has(.dBars) .dBody{padding-bottom:136px}
+:is(#apps,.card) .stack.food:has(.dWait~.dSack) .dBody{padding-bottom:204px}
+/* The page */
+.dTop{flex:none;position:relative;z-index:1;padding:6px 16px 4px;background:#fff;box-shadow:0 2px #fff}/* (The shadow, here and over the sheet's footer: on the scaled canvas a hair of what scrolls under it showed at the edge.) */
+:is(#apps,.card) .food .dTop .dWord{font-size:38px}
+:is(#apps,.card) .food .dTop .dWhere{margin-top:7px;font-size:15px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* The shelves' names stay at the top while one goes past them. */
+.dShelfBar{position:sticky;top:0;z-index:2;padding:6px 0 10px;background:#fff}
+:is(#apps,.card) .food .dShelfBar .dRail{gap:2px;padding:0 12px;justify-content:space-between}
+:is(#apps,.card) .food .dShelfBar button{height:44px;padding:0 14px;border-radius:22px;font-size:17px;font-weight:650;color:var(--muted);white-space:nowrap}
+:is(#apps,.card) .food .dShelfBar button[aria-selected=true]{background:var(--ink);color:#fff}
+.dAgain{display:flex;align-items:center;gap:12px;width:calc(100% - 24px);min-height:64px;margin:0 12px 8px;padding:8px 18px 8px 8px;border-radius:22px;background:var(--ink);color:#fff;text-align:left}
+.dAgain span{flex:1;min-width:0}
+.dAgain b{display:block;font-size:18px;font-weight:700}
+.dAgain small{display:block;font-size:15px;color:#c3c5cc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#apps,.card) .food .dAgain img{width:48px;height:48px;border-radius:14px;background:#fff;object-fit:contain}
+/* The blocks: name and hint at the top, the thing itself at the lower right, larger than its block. */
+.dCats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:154px;grid-auto-flow:dense;gap:8px;padding:0 12px}
+:is(#apps,.card) .food .dCat{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-width:0;padding:13px 0 0 13px;border-radius:26px;overflow:hidden;overflow:clip;background:var(--tone);color:var(--on,var(--ink));text-align:left}
+.dCat.big{grid-column:span 2;grid-row:span 2}
+.dCat.wide{grid-column:span 2}
+.dCat.tall{grid-row:span 2}
+:is(#apps,.card) .food .dCat b{position:relative;display:block;font:900 19px/1.2 var(--heavy);white-space:nowrap}
+:is(#apps,.card) .food .dCat small{position:relative;display:block;margin-top:2px;font-size:14px;line-height:1.3;font-weight:600;color:var(--on2,#101114cc);white-space:nowrap}
+:is(#apps,.card) .food .dCat img{position:absolute;right:-6px;bottom:-8px;width:112px;height:112px;object-fit:contain;background:none}
+:is(#apps,.card) .food .dCat.wide img{right:-8px;bottom:-26px;width:178px;height:178px}
+:is(#apps,.card) .food .dCat.wide.far img{right:-52px}
+:is(#apps,.card) .food .dCat.wide b{font-size:23px}
+:is(#apps,.card) .food .dCat.wide small,:is(#apps,.card) .food .dCat.big small{font-size:16px}
+:is(#apps,.card) .food .dCat.big{padding:18px 0 0 18px}
+:is(#apps,.card) .food .dCat.big b{font-size:36px}
+:is(#apps,.card) .food .dCat.big img{right:-22px;bottom:-30px;width:288px;height:288px}
+:is(#apps,.card) .food .dCat.tall img{right:-46px;bottom:-22px;width:238px;height:238px}
+/* Section heads: heavy, on the blocks' margin. */
+:is(#apps,.card) .food .dHead{display:flex;align-items:baseline;gap:8px;font-size:30px;line-height:1.2;margin:32px 16px 14px}
+.dFoot{padding:24px 24px 16px;text-align:center;font-size:16px;line-height:1.5;color:var(--muted)}
+/* The one primary button: black, 60 px, fully round. */
+.dMain{display:flex;align-items:center;justify-content:center;width:100%;height:60px;padding:0 22px;border-radius:30px;background:var(--ink);color:#fff;font-weight:750}
+/* What stands over the page's lower edge, clear of the home indicator: the order that waits for the phone to go down; under it what has been kept for one bag, and ✕ for the last one. */
+:is(#apps,.card) .food footer.dBars{position:absolute;z-index:3;left:16px;right:16px;bottom:var(--safe-bottom);display:grid;gap:8px}
+.dBars button{box-shadow:0 0 0 1px #10111412,0 8px 28px #1011142e}
+.dSack{display:flex;gap:8px;align-items:center}
+.dSack .dMain,.dWait{background:var(--hot);color:#101114}
+.dSack .dMain{flex:1;min-width:0;gap:10px;padding:0 22px 0 14px}
+.dSack .dMain>span:nth-child(2){flex:1;text-align:left}
+:is(#apps,.card) .food .dSack .round{flex:none;width:60px;height:60px;border-radius:30px}
+.dPics{display:flex;padding-left:10px}
+:is(#apps,.card) .food .dPics img{width:38px;height:38px;margin-left:-10px;border-radius:50%;border:2px solid var(--hot);box-sizing:border-box;background:#fff;object-fit:contain}
+:is(#apps,.card) .food .dWait{height:68px;border-radius:34px;padding:0 24px;text-align:left}
+.dWait span{flex:1;min-width:0}
+.dWait b{display:block;font-size:19px;line-height:1.25}
+.dWait small{display:block;font-size:15px;line-height:1.35;font-weight:600}
+/* The one secondary button beside it: grey. */
+.dSmall{display:inline-flex;align-items:center;justify-content:center;flex:none;height:60px;padding:0 20px;border-radius:30px;background:var(--tint);color:var(--ink);font-weight:700;white-space:nowrap}
+/* One thing: its own colour over the whole head, the thing drops into it. The header stays outside the scroller: the close button never covers a choice. */
+.dPanel{position:relative;display:flex;flex-direction:column;width:100%;max-height:calc(100% - 96px);padding-bottom:var(--safe-bottom);border-radius:36px 36px 0 0;background:linear-gradient(var(--tone) 240px,#fff 240px)}
+:is(#apps,.card) .food .dPanel.sheetCard::after{background:#fff}
+.dPanelBody{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;border-radius:36px 36px 0 0;background:#fff}
+.dSheetTop{display:flex;flex:none;align-items:center;justify-content:space-between;padding:14px 14px 0 22px;color:var(--on,var(--ink))}
+:is(#apps,.card) .food .dPanel h2{font-size:34px;line-height:1.2}
+.dPanelBody{border-radius:0;background:none}
+.dShow{display:grid;place-items:center;height:232px;overflow:hidden;overflow:clip;background:var(--tone)}
+:is(#apps,.card) .food .dShow img{width:276px;height:276px;object-fit:contain;background:none;animation:dLand .62s cubic-bezier(.3,1.35,.5,1) both}
+@keyframes dLand{from{transform:translateY(-330px) rotate(-16deg)}}
+.dPanelBody>.dPad{background:#fff;padding-top:2px;padding-bottom:4px}
+:is(#apps,.card) .food .dPrice{display:flex;align-items:center;font:900 26px/1.2 var(--heavy);color:var(--ink);margin-top:16px}
+.dPrice s{margin-right:10px;font-family:-apple-system,"PingFang TC",sans-serif}
+:is(#apps,.card) .food .dNote{font-size:16px;line-height:1.5;color:var(--muted);margin-top:10px}
+.dPanel fieldset{border:0;margin:18px 0 0;padding:0;min-width:0}
+.dPanel legend{padding:0 0 8px;font-size:18px}
+.dPick{display:flex;gap:8px}
+:is(#apps,.card) .food .dOpt{flex:1;min-width:0;height:48px;padding:0 6px;border-radius:24px;background:var(--tint);color:var(--ink);font-size:16px;font-weight:650}
+:is(#apps,.card) .food .dOpt[aria-pressed=true]{background:var(--ink);color:#fff}
+:is(#apps,.card) .food .dOwn{color:var(--ink);font-weight:650}
+:is(#apps,.card) .food .dPanel footer{flex:none;position:relative;display:flex;gap:8px;padding:8px 16px;background:#fff;box-shadow:0 -2px #fff}
+.dPanel footer .dMain{flex:1;min-width:0}
+/* Toasts (phone.css .hint) float above what stands at the bottom. Only the opaque pill, nothing behind it (2026-12-25). */
+:is(#apps,.card):has(.stack.food) .hint{background:#101114;box-shadow:0 4px 14px #1011144d}
+:is(#apps,.card):has(.stack.food .dBars) .hint{bottom:32cqw}
+@media(prefers-reduced-motion:reduce){
+ :is(#apps,.card) .food .dShow img{animation:none}
+}

@@ -1,0 +1,23 @@
+/* 換人 (phone/me.js): this platform, and who one can be standing on it, 393 points wide. */
+:is(#apps,.card) .ios.meApp{background:#14161a;color:#fff;color-scheme:dark;overflow:hidden;overflow:clip}
+.meBack,.meShade,.mePeople,.mePeople i,.meNames{position:absolute;inset:0;pointer-events:none}
+.meBack,.mePeople i{background:center/cover no-repeat}
+.meBack{background-image:url(me-back.webp)}
+.meShade{background:linear-gradient(#0a0c10b8,#0a0c1059 20%,#0000 38%,#0000 66%,#0a0c10cc 90%)}
+/* (Room above and below them: Safari cuts the strokes that stand out of the line.) */
+.meNames b{position:absolute;left:0;right:0;top:40px;padding:24px 0;text-align:center;font-size:104px;line-height:104px;font-weight:800;letter-spacing:2px;text-indent:2px;white-space:nowrap}
+.meNames b.n4{font-size:87px}
+.meNames b.n7{font-size:80px;letter-spacing:0;text-indent:0}
+.meNames b.n2{font-size:124px;line-height:112px;letter-spacing:14px;text-indent:14px;top:34px}
+.mePeople i{transform-origin:50% 77%;will-change:transform}
+.meFoot{position:absolute;left:0;right:0;bottom:30px}
+.meHeads{position:relative;height:66px}
+.meHeads>div{position:absolute;left:50%;top:0;display:flex;margin-left:-33px;will-change:transform}
+:is(#apps,.card) .meHeads button{flex:none;width:66px;height:66px;display:grid;place-items:center}
+.meHeads i{display:block;width:50px;height:50px;border-radius:50%;background:url(me-heads.webp) calc(var(--i)*-50px) 0/calc(var(--n)*50px) 50px,linear-gradient(#e9edf0,#aab4bc)}
+.meRing{position:absolute;left:50%;top:0;width:66px;height:66px;margin-left:-33px;border-radius:50%;box-shadow:inset 0 0 0 2.500px #fff}
+:is(#apps,.card) .meGo{display:block;width:329px;height:56px;margin:14px auto 0;border-radius:28px;background:#fff;color:#111417;font-size:19px;font-weight:660;text-align:center}
+.meGo span{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.meGo:disabled{background:#ffffff2e;color:#fff}
+.meGo.waits span{animation:meWaits .9s ease-in-out infinite alternate}
+@keyframes meWaits{to{opacity:.28}}

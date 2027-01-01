@@ -1,0 +1,1 @@
+#buttons>#bagThrow{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;flex-shrink:0;order:9}#buttons #bagThrow.held{box-shadow:0 0 0 2px #fff,0 3px 12px #0003}#buttons #bagThrow.busy{opacity:.42}body.raised #buttons>#bagThrow{opacity:0!important;display:none!important}#buttons>#bagThrow svg{width:27px;height:27px}

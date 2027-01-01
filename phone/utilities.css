@@ -1,0 +1,289 @@
+/* The phone's own apps (2026-12-22), all 393 points wide and scaled with the screen. Lists run to the bottom edge, under
+   the bar; whatever stands at the bottom rises with the keyboard (--keys). */
+:is(#apps,.card) .stack.ios{inset:0 auto auto 0;height:calc(var(--logical-height,842px) - var(--keys,0px));padding:54px 0 0;color:#15151a;background:#fff;color-scheme:light}
+#apps:has(>.s393) .stack.ios{height:var(--logical-height,842px)}
+:is(#apps,.card) .stack.ios.ink{background:#000;color:#fff;color-scheme:dark}
+:is(#apps,.card) .ios:is(.settings,.wallpaper,.notesList,.callsApp,.tasks){background:#f2f2f6}
+:is(#apps,.card) .ios svg{width:var(--glyph,22px);height:var(--glyph,22px);flex:none}
+:is(#apps,.card) .ios .appicon svg{width:100%;height:100%}
+:is(#apps,.card) .ios :is(input,textarea){border:0;outline:0;background:none;min-width:0;padding:0;user-select:text;-webkit-user-select:text;font-size:17px;font-family:inherit;color:inherit;caret-color:var(--tint,#1769d6)}
+:is(#apps,.card) .ios button{font-size:inherit}
+:is(#apps,.card) .ios [hidden]{display:none}
+:is(#apps,.card) .ios nav{flex:none;display:grid;grid-template-columns:84px 1fr 84px;align-items:center;padding:0 16px;min-height:50px;text-align:center;font-size:17px}
+:is(#apps,.card) .ios nav b{font-weight:640}
+:is(#apps,.card) .ios nav>:first-child{justify-self:start}
+:is(#apps,.card) .ios nav>:last-child{justify-self:end}
+:is(#apps,.card) .ios .scroll{position:relative;overflow:auto;flex:1;min-height:0;overscroll-behavior:contain;scrollbar-width:none}
+:is(#apps,.card) .ios>.scroll:last-child{padding-bottom:40px}
+:is(#apps,.card) .ios h1{font-size:33px;font-weight:700;line-height:1.2;margin:2px 0 14px;letter-spacing:-.6px}
+:is(#apps,.card) .ios h2{font-size:20px;font-weight:650;margin:26px 0 10px}
+:is(#apps,.card) .ios .round{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#7d808a21;color:inherit;text-decoration:none}
+:is(#apps,.card) .ios .round:active,:is(#apps,.card) .ios .round.pressed{background:#7d808a47}
+:is(#apps,.card) .ios .plain{min-width:44px;height:44px;color:var(--tint,#1769d6);font-weight:560;white-space:nowrap}
+:is(#apps,.card) .ios .cta{height:46px;padding:0 24px;border-radius:23px;background:#1769d6;color:#fff;font-weight:600}
+:is(#apps,.card) .ios:not(.food)>:is(footer,form):not(.tabBar){flex:none;display:flex;align-items:center;gap:12px;padding:8px 16px;margin-bottom:26px;justify-content:space-between}
+.typing :is(#apps,.card) .ios:not(.food)>:is(footer,form):not(.tabBar){margin-bottom:0}
+:is(#apps,.card) .ios form input{flex:1}
+.none{display:flex;flex-direction:column;align-items:center;gap:12px;padding:90px 0 60px;color:#82858e;font-size:17px;text-align:center;--glyph:42px}
+.none b{font-weight:560}
+/* The tab bar floats over the list, which runs on beneath it. */
+:is(#apps,.card) .tabBar{position:absolute;z-index:3;left:21px;right:21px;bottom:22px;height:62px;display:flex;align-items:stretch;padding:4px;border-radius:31px;background:#fbfbfdf5;color:#33353c;box-shadow:0 5px 26px #00000026,inset 0 0 0 .5px #0000000f}
+:is(#apps,.card) .ink .tabBar{background:#26272bf5;color:#e6e6ea;box-shadow:0 5px 26px #0008,inset 0 0 0 .5px #ffffff1c}
+:is(#apps,.card) .ios .tabBar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:27px;--glyph:24px}
+:is(#apps,.card) .ios .tabBar small{font-size:11px;font-weight:560;letter-spacing:0;white-space:nowrap}
+:is(#apps,.card) .tabBar .active{background:#1769d61c;color:#1769d6}
+:is(#apps,.card) .ink .tabBar .active{background:#ffffff1f;color:#ff9f0a}
+:is(#apps,.card) .ios:has(>.tabBar)>.scroll{padding-bottom:104px}
+
+/* --- Lists --- */
+.settingsBody,.tasks>.scroll,.clockBody,.big{padding:0 16px 20px}
+.prefs{position:relative;overflow:hidden;border-radius:26px;background:#fff;margin-bottom:22px}
+:is(#apps,.card) .ios .pref{display:flex;align-items:center;gap:13px;width:100%;min-height:54px;padding:8px 16px;font-size:17px;text-align:left;background:#fff;position:relative}
+.pref>b{font-weight:450}
+.pref>b~span{margin-left:auto;color:#7f828b}
+.pref>i{width:31px;height:31px;border-radius:8px;display:grid;place-items:center;color:#fff;flex:none}
+:is(#apps,.card) .ios .pref>svg{color:#b9bcc4;margin-left:-6px}
+.pref+.pref::before,.noteRow+.noteRow::before{content:'';position:absolute;top:0;left:60px;right:0;height:.7px;background:#0000001c}
+:is(#apps,.card) .ios :is(button.pref,.noteRow,.task,.callRow button):is(:active,.pressed){background:#e4e5ea}
+.switch{display:block;flex:none;width:62px;height:28px;border-radius:14px;padding:2px;background:#d4d6dc;position:relative;transition:background .2s}
+.switch::before{content:'';display:block;width:37px;height:24px;border-radius:12px;background:#fff;box-shadow:0 1px 4px #0003;transition:transform .24s cubic-bezier(.3,.8,.3,1)}
+.switch.on{background:#2fb457}
+.switch.on::before{transform:translateX(21px)}
+.ink .switch:not(.on){background:#3c3d43}
+.walls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.walls button{position:relative;aspect-ratio:9/19;border-radius:18px;overflow:hidden;background:#ddd}
+.walls img{width:100%;height:100%;object-fit:cover;display:block}
+:is(#apps,.card) .ios .walls svg{position:absolute;right:9px;bottom:9px;padding:5px;width:26px;height:26px;border-radius:50%;background:#1769d6;color:#fff;visibility:hidden}
+:is(#apps,.card) .ios .walls .on svg{visibility:inherit}
+.walls .on{box-shadow:0 0 0 3px #1769d6}
+
+/* --- 備忘錄, 提醒事項 --- */
+:is(#apps,.card) .notes{--tint:#b57a00}
+:is(#apps,.card) .ios .noteRow{position:relative;display:block;width:100%;padding:11px 18px;text-align:left;background:#fff}
+.noteRow span,.noteRow b,.noteRow small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.noteRow b{font-weight:620}
+.noteRow small{font-size:15px;color:#7f828b;margin-top:2px}
+.noteRow+.noteRow::before{left:18px}
+.notes>small{text-align:center;font-size:13px;color:#8b8e96}
+#display #notes{flex:1;resize:none;padding:12px 22px;font-size:18px;line-height:1.55}
+#notes::first-line{font-size:25px;font-weight:680}
+:is(#apps,.card) .notes>footer{color:var(--tint)}
+:is(#apps,.card) .tasks h1{display:flex;justify-content:space-between;color:#1769d6}
+:is(#apps,.card) .ios .task{position:relative;display:flex;align-items:flex-start;gap:12px;width:100%;padding:0 16px;text-align:left;font-size:17px;background:#fff}
+.task:first-of-type{border-radius:26px 26px 0 0}
+.task:last-of-type{border-radius:0 0 26px 26px}
+.task:first-of-type:last-of-type{border-radius:26px}
+.task>i{flex:none;margin-top:13px;height:24px;width:24px;border:1.8px solid #b9bcc4;border-radius:50%;display:grid;place-items:center}
+.task>span{flex:1;padding:14px 0;overflow-wrap:anywhere}
+.task+.task>span{border-top:.7px solid #0000001c}
+.task.done>i{background:#1769d6;border-color:#1769d6;color:#fff}
+.task.done>span{color:#8b8e96;text-decoration:line-through}
+:is(#apps,.card) #todo{color:#1769d6}
+:is(#apps,.card) .ios :is(#todo,#compose) input{height:44px;padding:0 17px;border-radius:22px;background:#7d808a21;color:#15151a}
+:is(#apps,.card) .tasks #todo input{background:#fff}
+:is(#apps,.card) .tasks #todo .round{background:#1769d6;color:#fff}
+
+/* --- 時鐘 --- */
+.city{position:relative;display:flex;justify-content:space-between;align-items:center;min-height:88px;font-size:26px;border-top:.7px solid #ffffff29}
+.city small{display:block;color:#9a9ca5;font-size:15px;margin-bottom:2px}
+.city>b{font-size:52px;letter-spacing:-1.6px;font-weight:300;font-variant-numeric:tabular-nums}
+:is(#apps,.card) .ios .alarm>button:first-child{flex:1;display:block;text-align:left;color:#8d8f98}
+:is(#apps,.card) .ios .alarm.on>button:first-child{color:#fff}
+.alarm b{display:block;font-size:52px;letter-spacing:-1.6px;line-height:1.1;font-weight:300;font-variant-numeric:tabular-nums}
+.alarm small{color:inherit}
+.flip{padding:8px 0 8px 14px}
+#stopTime{text-align:center;font-size:78px;letter-spacing:-2px;font-weight:200;margin:104px 0;font-variant-numeric:tabular-nums}
+.timers{display:flex;align-items:center;justify-content:space-between;padding:0 6px 18px}
+:is(#apps,.card) .ios :is(.start,.stop,.lap){width:82px;height:82px;border-radius:50%;background:#2f3035}
+:is(#apps,.card) .ios .start{color:#4cdc70;background:#12351b}
+:is(#apps,.card) .ios .stop{color:#ff6358;background:#401613}
+:is(#apps,.card) .ios :is(.start,.stop,.lap):active{filter:brightness(1.5)}
+.lap.off{color:#777a82}
+.laprow{display:flex;justify-content:space-between;padding:12px 6px;border-top:.7px solid #ffffff29;font-variant-numeric:tabular-nums}
+.laprow b{font-weight:400}
+.wheels{position:relative;display:flex;align-items:center;justify-content:center;height:200px;font-size:22px;margin:36px 0 42px;-webkit-mask-image:linear-gradient(#0000,#000 34%,#000 66%,#0000);mask-image:linear-gradient(#0000,#000 34%,#000 66%,#0000)}
+.wheels::before{content:'';position:absolute;left:0;right:0;top:80px;height:40px;border-radius:14px;background:#7d808a26}
+:is(#apps,.card) .wheels .wheel{position:relative;flex:none;width:76px;height:200px;padding:80px 0;overflow:auto;text-align:center;font-size:24px;font-variant-numeric:tabular-nums;cursor:ns-resize}
+.wheel b{display:block;height:40px;line-height:40px;font-weight:400}
+.wheels span{width:52px;font-weight:560;font-size:18px}
+.countdown{position:relative;width:300px;height:300px;margin:6px auto 34px;display:grid;place-items:center}
+:is(#apps,.card) .ios .countdown svg{position:absolute;inset:0;width:300px;height:300px;transform:rotate(-90deg);fill:none;stroke:#2f3035;stroke-width:7}
+#arc{stroke:#ff9f0a;stroke-linecap:round}
+#timerLeft{font-size:72px;font-weight:200;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.formSheet .wheels{margin:6px 16px 14px}
+.formSheet .line{display:block;margin:0 16px 8px;padding:14px 18px;border-radius:26px;background:#fff}
+.formSheet input{width:100%;font-size:17px;background:none;border:0;outline:0;padding:0}
+
+/* --- 行事曆 --- */
+:is(#apps,.card) .calendar{--tint:#c9372c}
+:is(#apps,.card) .calendar nav .round{color:var(--tint)}
+.month{flex:none;display:flex;align-items:center;gap:10px;padding:0 16px 8px}
+:is(#apps,.card) .ios .month h1{margin:0 auto 0 4px;font-size:30px}
+.month h1 small{font-size:18px;font-weight:450;color:#8b8e96;margin-left:9px;letter-spacing:0}
+.weekdays,.days{flex:none;display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;padding:0 10px}
+.weekdays small{font-size:12px;color:#8b8e96;padding-bottom:4px}
+:is(#apps,.card) .ios .days button{position:relative;width:100%;height:49px;display:flex;flex-direction:column;align-items:center;gap:0}
+.days b{width:32px;height:32px;line-height:32px;border-radius:50%;font-size:18px;font-weight:450;text-align:center}
+.days small{font-size:10px;line-height:13px;color:#8b8e96;letter-spacing:0;white-space:nowrap}
+.days .fest small{color:var(--tint)}
+.days .today b{color:var(--tint);font-weight:680}
+.days .sel b{color:#fff;background:#15151a;font-weight:640}
+.days .sel.today b{background:var(--tint)}
+.days .has::after{content:'';position:absolute;top:2px;right:9px;width:5px;height:5px;border-radius:50%;background:#1769d6}
+.calBody{border-top:.7px solid #0000001c;margin-top:4px;padding:0 16px 20px}
+.calBody>p:first-child{display:flex;justify-content:space-between;align-items:baseline;padding:13px 2px 9px;font-weight:620;font-size:16px}
+.calBody>p small{font-weight:400;color:#7f828b;font-size:14px}
+.calBody .none{padding:26px 0}
+.event{position:relative;background:#e8f0fc;border-left:4px solid #1769d6;border-radius:9px;padding:11px 14px;display:flex;justify-content:space-between;gap:16px;margin-bottom:7px;font-size:16px}
+.event b{font-weight:600;overflow-wrap:anywhere}
+.event small{font-size:15px;color:#4f5666;font-variant-numeric:tabular-nums}
+.event.fest{background:#fbeae7;border-color:#c9372c}
+
+/* --- 指南針 --- */
+.bearing .dial{position:relative;width:344px;height:344px;align-self:center;margin:64px auto 44px}
+.bearing .dial i{position:absolute;top:0;left:50%;width:3px;height:45px;margin-left:-1.5px;background:#fff}
+.bearing .dial::before,.bearing .dial::after{content:'';position:absolute;top:50%;left:42%;width:16%;height:1px;background:#fff8}
+.bearing .dial::after{transform:rotate(90deg)}
+:is(#apps,.card) .ios #needle svg{width:100%;height:100%;display:block}
+#angle{text-align:center;font-size:56px;font-weight:300;margin-bottom:14px;font-variant-numeric:tabular-nums}
+#coord,.bearing small{text-align:center;margin:3px 0;font-size:16px}
+.bearing small{color:#9a9ca5}
+
+/* --- 訊息 --- */
+:is(#apps,.card) .messages nav{height:84px;border-bottom:.7px solid #0000001c}
+:is(#apps,.card) .messages nav b{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:13px;font-weight:560}
+.conversation{padding:14px 16px 6px}
+.conversation small{display:block;font-size:12px;text-align:center;color:#8b8e96;margin:12px 0 8px}
+.conversation p{width:fit-content;max-width:76%;margin:0 0 7px;padding:9px 15px;border-radius:20px;background:#e8e9ed;font-size:17px;line-height:1.36;overflow-wrap:anywhere;white-space:pre-wrap}
+.conversation p.out{margin-left:auto;background:#1769d6;color:#fff}
+.conversation p.typing{display:flex;gap:5px;padding:15px 15px}
+p.typing i{width:8px;height:8px;border-radius:50%;background:#8b8e96;animation:dots 1.1s infinite}
+p.typing i:nth-child(2){animation-delay:.16s}p.typing i:nth-child(3){animation-delay:.32s}
+@keyframes dots{0%,60%,100%{opacity:.35}30%{opacity:1}}
+.chips{flex:none;display:flex;gap:8px;padding:6px 16px 2px}
+:is(#apps,.card) .ios .chips button{height:44px;padding:0 15px;border-radius:22px;background:#eef3fc;color:#1769d6;font-size:15px;font-weight:560;white-space:nowrap}
+:is(#apps,.card) .ios #compose{position:relative;padding:6px 16px}
+:is(#apps,.card) .ios #compose input{padding-right:50px}
+:is(#apps,.card) .ios #compose .send{position:absolute;right:16px;top:6px;width:44px;height:44px;display:grid;place-items:center;color:#fff}
+#compose .send::before{content:'';position:absolute;inset:5px;border-radius:50%;background:#1769d6;z-index:-1}
+#compose .send{z-index:0}
+
+/* --- 搜尋 --- */
+:is(#apps,.card) .stack.ios.lookup{background:none;color:#fff;color-scheme:dark;padding-top:58px}
+:is(#apps,.card) .results{padding:0 16px 16px}
+:is(#apps,.card) .lookup h2{font-size:15px;font-weight:600;color:#ffffffc4;margin:16px 6px 10px}
+.results .apps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 0;padding:16px 4px;border-radius:26px;background:#ffffff1f}
+.results .app{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px}
+.results .app.pressed .appicon,.results .app:active .appicon{filter:brightness(.72)}
+.results .app .appicon{width:58px;height:58px}
+.results .prefs{background:#ffffff1f}
+:is(#apps,.card) .lookup .results .pref{background:none;color:#fff}
+:is(#apps,.card) .lookup .results .pref:active,:is(#apps,.card) .lookup .results .pref.pressed{background:#ffffff26}
+.results .pref .appicon{width:31px;height:31px}
+.results .pref img{width:31px;height:31px;border-radius:7px;object-fit:cover}
+.results .pref b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.results .pref>b~span{color:#ffffffa6}
+.results .pref+.pref::before{background:#ffffff26}
+.results .none{color:#ffffffb8}
+.lookField{flex:none;display:flex;align-items:center;gap:9px;height:48px;margin:8px 16px 30px;padding:0 17px;border-radius:24px;background:#ffffff2e}
+.typing .lookField{margin-bottom:8px}
+.lookField input{flex:1}
+.lookField input::placeholder{color:#ffffff94}
+.lookField input::-webkit-search-cancel-button{display:none}
+
+/* --- 相機, 照片 --- */
+/* (2026-12-31) As on an iPhone 17 Pro with iOS 26, measured on Apple's own pictures of it: points of a screen 402 wide, ours is 393. */
+:is(#apps,.card) .ios .view{flex:none;width:100%;aspect-ratio:3/4;position:relative;margin-top:2px;overflow:hidden}
+/* (2026-12-30) 閃光燈 (flash.js) */
+.camTop{flex:none;height:44px;margin:6px 16px 0;display:flex;justify-content:flex-end;align-items:center}
+.camTop button{position:relative;width:36px;height:36px;border-radius:50%;background:#1c1c1e;display:grid;place-items:center;color:#fff}
+.camTop button::before{content:'';position:absolute;inset:-6px}
+.camTop button.due{color:#ffd60a}
+.camTop button:active{opacity:.5}
+.flashSays{position:absolute;top:14px;left:50%;transform:translateX(-50%);padding:5px 13px;border-radius:15px;background:#17171799;color:#fff;font-size:15px;font-weight:600;white-space:nowrap;pointer-events:none;animation:says 1.3s both}
+@keyframes says{0%,100%{opacity:0}12%,80%{opacity:1}}
+.flashSheet{position:absolute;inset:0;z-index:60;background:#fff8ec;pointer-events:none;animation:sheet .09s both}
+@keyframes sheet{from{opacity:0}}
+:is(#apps,.card) .ios #viewfinder{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+/* zoom.js */
+.lenses{position:absolute;bottom:17px;left:0;right:0;height:38px;display:flex;justify-content:center;touch-action:none;color:#fff}
+.lenses::before{content:'';position:absolute;left:50%;top:0;width:38px;height:38px;margin-left:-19px;border-radius:50%;background:#1a1a1c8c}
+.lenses .row{position:relative;display:flex;transition:transform .3s cubic-bezier(.25,.8,.25,1)}
+.lenses span{position:relative;width:39px;height:38px;display:grid;place-items:center;cursor:pointer;outline-offset:-3px}
+.lenses span::before{content:'';position:absolute;inset:-6px 0}
+.lenses b{font:500 15px/1 ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-.3px;text-shadow:0 0 3px #0006}
+.lenses .sel b{color:#ffd60a;text-shadow:none}
+.dialled .lenses{opacity:0}
+.dial{position:absolute;inset:0;overflow:hidden;pointer-events:none;color:#fff}
+.dial:not([hidden]){animation:wheel .22s cubic-bezier(.2,.8,.3,1)}
+@keyframes wheel{from{opacity:0;transform:translateY(34px)}}
+:is(#apps,.card) .dial .wheel{position:absolute;width:446px;height:446px;left:50%;margin-left:-223px;bottom:-320px}
+.wheel circle{fill:#16161899}
+.wheel path{stroke:#ffffffa6;stroke-width:1;fill:none}
+.wheel .big{stroke:#fff;stroke-width:1.5}
+.wheel .mark{fill:#ffd60a;stroke:none}
+.wheel text{fill:#fff;text-anchor:middle;font:500 15px ui-rounded,"SF Pro Rounded",-apple-system,sans-serif}
+.wheel .mm{fill:#ffffff61;font-size:10px;letter-spacing:.4px}
+.dial output{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);min-width:52px;padding:2px 0;border-radius:10px;background:#1a1a1ce0;text-align:center;color:#ffd60a;font:500 16px/1.2 ui-rounded,"SF Pro Rounded",-apple-system,sans-serif;letter-spacing:-.2px}
+.view.self :is(.lenses,.dial),.view:not(.self) .reach{display:none}
+.view .reach{position:absolute;left:50%;bottom:17px;width:38px;height:38px;margin-left:-19px;border-radius:50%;background:#1a1a1ca6;color:#fff;display:grid;place-items:center}
+.view .reach::before{content:'';position:absolute;inset:-6px}
+:is(#apps,.card) .view .reach svg{width:21px;height:21px}
+.trigger{flex:1.12;display:grid;place-items:center;min-height:86px}
+.trigger button{width:68px;height:68px;border-radius:50%;background:#fff;box-shadow:0 0 0 5.500px #2f2f31,0 0 0 6.200px #545456}
+.trigger button:active{transform:scale(.9)}
+.shutterRow{flex:none;display:flex;justify-content:space-between;align-items:center;margin:0 33px 34px}
+.shutterRow .last,.shutterRow .flip{position:relative;width:48px;height:48px;border-radius:50%;background:#1f1f21;color:#fff}
+.shutterRow .last{overflow:hidden}
+.shutterRow .flip{padding:0;display:grid;place-items:center}
+.shutterRow .flip::before{content:'';position:absolute;inset:-8px}
+.shutterRow button:active{opacity:.6}
+:is(#apps,.card) .shutterRow .flip svg{width:29px;height:29px}
+.shutterRow img{animation:shot .34s cubic-bezier(.2,.9,.3,1.2);display:block;width:48px;height:48px;object-fit:cover}
+@keyframes shot{from{transform:scale(.3);opacity:0}}
+.modes{padding:3px;border-radius:24px;background:#141416}
+.modes b{display:block;padding:0 25px;border-radius:21px;background:#212123;box-shadow:inset 0 0 0 .8px #ffffff40;color:#ffd60a;font-size:15px;font-weight:500;line-height:42px;letter-spacing:.4px}
+.bigHead{display:flex;align-items:baseline;justify-content:space-between}
+.bigHead small{color:#7f828b;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:0 -16px}
+.grid button{aspect-ratio:1;overflow:hidden;background:#e8e9ed}
+.grid img{display:block;width:100%;height:100%;object-fit:cover}
+.grid.wide{gap:10px;margin:0}
+.grid.wide button{aspect-ratio:9/16;border-radius:16px}
+.photos .none{padding:54px 0 34px;color:#82858e}
+.photos .none .cta{margin-top:6px}
+:is(#apps,.card) .stack.ios.viewer{padding:0;background:rgb(0 0 0/var(--o,1));color:#fff;color-scheme:dark}
+.still{position:absolute;inset:0;overflow:hidden;overflow:clip;touch-action:none;cursor:grab}
+.pager{position:absolute;inset:0}
+.pager figure{position:absolute;inset:0;margin:0;display:grid;place-items:center;transform:translateX(calc(var(--d)*(100% + 16px)))}
+.pager img{display:block;max-width:100%;max-height:100%;width:100%;object-fit:contain;-webkit-user-drag:none}
+:is(#apps,.card) .viewer .over{position:relative;z-index:2;opacity:var(--o,1);pointer-events:none}
+.viewer .over button{pointer-events:auto}
+:is(#apps,.card) .viewer nav{margin-top:54px}
+:is(#apps,.card) .viewer nav b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#apps,.card) .ios.viewer nav{grid-template-columns:76px 1fr 76px;gap:4px}
+:is(#apps,.card) .viewer nav .plain{pointer-events:auto;color:#fff;font-size:15px}
+:is(#apps,.card) .viewer .round{background:#2a2b30c9}
+:is(#apps,.card) .viewer .thumbnails{position:relative;z-index:2;margin-top:auto;flex:none;display:flex;align-items:center;overflow:auto;gap:3px;height:52px;padding:0 calc(50% - 21px);opacity:var(--o,1);scrollbar-width:none}
+.thumbnails button{flex:none;height:44px;width:30px;overflow:hidden;border-radius:3px}
+.thumbnails img{display:block;width:100%;height:100%;object-fit:cover}
+.thumbnails .selected{width:42px;margin:0 8px}
+:is(#apps,.card) .ios.viewer>footer{margin-bottom:22px;padding-top:10px}
+:is(#apps,.card) .viewer.bare :is(.over,.thumbnails){opacity:0;pointer-events:none}
+.viewer.toggled :is(.over,.thumbnails){transition:opacity .2s}
+
+/* --- 電話 --- */
+.callRow{position:relative;background:#fff}
+.callRow:first-of-type{border-radius:26px 26px 0 0;overflow:hidden}
+.callRow:last-of-type{border-radius:0 0 26px 26px;overflow:hidden}
+.callRow:first-of-type:last-of-type{border-radius:26px}
+:is(#apps,.card) .ios .callRow button{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:9px 16px 9px 13px;text-align:left}
+.callRow+.callRow button{border-top:.7px solid #0000001c}
+.callFace{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.callRow span{flex:1;min-width:0}
+.callRow b{display:block;font-weight:600;font-size:17px}
+.callRow.missed b{color:#d6342b}
+.callRow small{font-size:14px;color:#7f828b}
+.callRow time{color:#7f828b;font-size:15px;font-variant-numeric:tabular-nums}
+.callRow button>svg{color:#1769d6}
+@media(prefers-reduced-motion:reduce){.switch,.switch::before{transition:none}p.typing i{animation:none}}

@@ -1,0 +1,1 @@
+import{T as e}from"./index-DW9uhtBW.js";var{floor:t,random:n}=Math,r=[`night/j1`,`night/j2`,`night/j3`,`night/j4`],i=0;function a(r,a=1){i=(i+1+t(n()*3))%4,r.sound.play(`night/j`+(i+1),{at:e(r,n()<.5?.6:-.6,-.5),gain:.95*a*r.weigh(),ref:1,wet:.05,often:!0}),r.roam?.caught()}export{r as n,a as t};

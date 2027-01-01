@@ -1,0 +1,10 @@
+/dist/
+/reference/
+/reference.html
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+*.log
+.DS_Store
+Thumbs.db
