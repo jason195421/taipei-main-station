@@ -1,7 +1,9 @@
 import { createReadStream } from 'node:fs';
-import { readFile, stat } from 'node:fs/promises';
+import { readFileSync, statSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, relative, resolve, sep } from 'node:path';
+import { gzipSync } from 'node:zlib';
 
 const preview = process.argv.includes('--dist');
 const root = resolve(import.meta.dirname, preview ? 'dist' : '.');
@@ -30,6 +32,35 @@ const contentTypes = {
   '.webp': 'image/webp',
   '.woff2': 'font/woff2',
 };
+// Text formats shrink enough with gzip to make the wait worth it; media and
+// models are already compressed and would only grow or stall the first hit.
+const compressedTypes = new Set([
+  'text/css; charset=utf-8',
+  'text/html; charset=utf-8',
+  'application/javascript; charset=utf-8',
+  'application/json; charset=utf-8',
+  'image/svg+xml',
+  'application/manifest+json',
+]);
+const cache = new Map();
+
+function negotiate(request, file, details, type) {
+  let entry = cache.get(file);
+  if (!entry) cache.set(file, entry = {});
+  // A rewritten file drops its stale compressed copy here.
+  const key = `${details.size}-${details.mtimeMs}`;
+  if (entry.key !== key) {
+    entry.key = key;
+    entry.etag = `W/"${key}"`;
+    entry.gzip = undefined;
+  }
+  if (request.headers['if-none-match'] === entry.etag) return { notModified: true, entry };
+  const wantsGzip = compressedTypes.has(type) && details.size > 1024 &&
+    /\bgzip\b/.test(request.headers['accept-encoding'] || '');
+  if (!wantsGzip) return { entry };
+  if (entry.gzip === undefined) entry.gzip = gzipSync(readFileSync(file), { level: 6 });
+  return { gzip: entry.gzip, entry };
+}
 
 createServer(async (request, response) => {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
@@ -52,20 +83,44 @@ createServer(async (request, response) => {
       return;
     }
 
-    const details = await stat(file);
+    const details = statSync(file);
     if (!details.isFile()) {
       response.writeHead(404).end();
       return;
     }
 
-    response.writeHead(200, {
+    // Pages, scripts and styles revalidate every visit so an edited file is
+    // never served stale; the rest may live in the browser for an hour.
+    const revalidate = ['.html', '.js', '.css'].includes(extname(file));
+    const negotiated = negotiate(request, file, details, type);
+    if (negotiated.notModified) {
+      response.writeHead(304, {
+        ETag: negotiated.entry.etag,
+        'Cache-Control': 'no-cache',
+        'X-Content-Type-Options': 'nosniff',
+      }).end();
+      return;
+    }
+
+    const headers = {
       'Content-Type': type,
-      'Content-Length': details.size,
-      'Cache-Control': (file.endsWith('.html') || file.endsWith('.js') || file.endsWith('.css')) ? 'no-store' : 'public, max-age=3600',
+      'Cache-Control': revalidate ? 'no-cache' : 'public, max-age=3600',
       'X-Content-Type-Options': 'nosniff',
-    });
+    };
+    if (revalidate) headers.ETag = negotiated.entry.etag;
+    if (negotiated.gzip) {
+      headers['Content-Encoding'] = 'gzip';
+      headers['Content-Length'] = negotiated.gzip.length;
+    } else {
+      headers['Content-Length'] = details.size;
+    }
+    response.writeHead(200, headers);
     if (request.method === 'HEAD') {
       response.end();
+      return;
+    }
+    if (negotiated.gzip) {
+      response.end(negotiated.gzip);
       return;
     }
     createReadStream(file).on('error', () => response.destroy()).pipe(response);
