@@ -1,0 +1,69 @@
+/* A small book on the phone (book.js), 393 points wide. Its letters: Noto Serif TC, only those that are in it (tools/book/face.py); fetched when somebody opens one. */
+@font-face{font-family:Book;src:url(book.woff2?v=595b4a013b) format("woff2");font-weight:200 900;font-display:swap}
+:is(#apps,.card) .ios.privacy{--paper:#fbf5e8;--ink:#2e271f;--soft:#75674f;--rule:#2e271f24;--cloth:#1d5a4c;--band:#e9b44c;--bandInk:#33240a;background:var(--paper);color:var(--ink);font-family:Book,"Songti TC","Noto Serif CJK TC","PingFang TC",serif;letter-spacing:0}
+.book{position:absolute;inset:0;overflow:hidden;overflow:clip;touch-action:none;cursor:default;--accent:var(--cloth)}
+.book.others{--cloth:#a5402a;--band:#f3dfae}
+:is(#apps,.card) .ios.privacy>:is(nav,footer){position:relative;z-index:30}
+:is(#apps,.card) .ios.privacy>nav b{font-weight:600;font-size:15px;color:var(--soft)}
+:is(#apps,.card) .ios.privacy>footer{margin-top:auto;padding:4px 16px}
+:is(#apps,.card) .ios.privacy>footer small{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+:is(#apps,.card) .ios.privacy>footer .round{width:44px;height:44px;background:none}
+:is(#apps,.card) .ios.privacy>footer .round:disabled{opacity:.25}
+:is(#apps,.card) .ios.privacy.shut>nav>:is(b,:last-child){visibility:hidden}
+/* A leaf: paper, a little darker where it goes into the back of the book. */
+.leaf{position:absolute;inset:0;box-sizing:border-box;padding:120px 30px 74px 32px;overflow:hidden;background:linear-gradient(90deg,#5a431f2e,#5a431f12 9px,#5a431f00 30px),var(--paper);font-size:calc(19.5px*var(--set,1));line-height:1.66;font-weight:500;text-align:left;will-change:clip-path}
+.flap,.cast{position:absolute;top:0;bottom:0;left:0;pointer-events:none;visibility:hidden;transform-origin:0 0;will-change:transform}
+/* The back of the paper, rounded over the fold, and what it throws on the next page. */
+.flap{width:393px;background:linear-gradient(90deg,#cdbf9f,#f3ead4 9%,#f7f0de 52%,#fffdf6 74%,#d8cbae 93%,#b5a582);box-shadow:-3px 0 16px #3a2a1038}
+.cast{width:64px;background:linear-gradient(90deg,#3a2a1066,#3a2a1026 38%,#3a2a1000)}
+:is(#apps,.card) .leaf :is(h1,h2,p,ul,ol){margin:0;letter-spacing:0}
+:is(#apps,.card) .leaf h1{font-size:1.56em;font-weight:800;line-height:1.3;margin:0 0 .6em}
+.leaf h1 i{display:block;color:var(--accent);font-style:normal;font-size:.5em;font-weight:700;letter-spacing:.14em;line-height:1.5}
+:is(#apps,.card) .leaf h2{font-size:1.14em;font-weight:800;line-height:1.35;margin:1.15em 0 .6em}
+.leaf>h2:first-child{margin-top:.2em!important}
+:is(#apps,.card) .leaf p{margin-bottom:.8em}
+.leaf .tail{white-space:nowrap}
+:is(#apps,.card) .leaf .fine{margin:1.1em 0 0;font-size:.86em;color:var(--soft)}
+:is(#apps,.card) .leaf .end{margin:1.7em 0 0;text-align:center;font-size:.84em;color:var(--soft)}
+.leaf .end::before{content:'';display:block;width:42px;height:2px;margin:0 auto 1em;background:var(--accent)}
+/* What is in a list: a picture, then the sentence. */
+.leaf ul{list-style:none;padding:0;display:grid;gap:.86em}
+.leaf li{display:flex;gap:14px;align-items:flex-start;line-height:1.56}
+.leaf li>i{position:relative;flex:none;display:grid;place-items:center;width:38px;height:38px;margin-top:-.28em;border-radius:50%;background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent)}
+.leaf li>span{min-width:0}
+.leaf li.not>i::after{content:'';position:absolute;left:4px;right:4px;top:18px;height:2.4px;border-radius:2px;background:#c0392b;box-shadow:0 0 0 1.6px var(--paper);transform:rotate(-45deg)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags b{padding:.26em .74em;border-radius:1em;border:1.2px solid color-mix(in srgb,var(--accent) 42%,transparent);font-size:.89em;font-weight:600;line-height:1.5;white-space:nowrap}
+/* A picture at the head of a chapter, from the game itself. */
+.plate{height:124px;margin:0 0 20px;border-radius:3px;background:center/cover no-repeat;box-shadow:0 0 0 5px #fffdf7,0 0 0 6px #2e271f2b,0 3px 10px #2e271f2e;overflow:hidden}
+.plate.dusk{background-image:url(Wall.webp?v=595b4a013b);background-position:50% 88%}
+.plate.crowd{background-image:url(hours-day.webp?v=595b4a013b);background-size:150%;background-position:66% 69.5%}
+.plate.empty{background-image:url(hours-night.webp?v=595b4a013b);background-size:170%;background-position:84% 64.5%}
+.plate.bridge{background-image:url(ticket.webp?v=595b4a013b);background-position:50% 74%}
+.faces i{display:block;background:url(me-heads.webp?v=595b4a013b) calc(var(--i)*-1*var(--d)) 0/calc(10*var(--d)) var(--d)}
+.plate.faces{--d:74px;display:flex;align-items:flex-end;padding:0 4px;background:linear-gradient(#f0d9a8,#e2b979)}
+.plate.faces i{flex:none;width:var(--d);height:var(--d);margin-right:-10px}
+.plate.faces i:nth-child(n+6){display:none}
+/* 目錄 */
+.leaf ol{list-style:none;padding:0;border-top:1px solid var(--rule)}
+.leaf ol li{display:block;border-bottom:1px solid var(--rule)}
+:is(#apps,.card) .leaf ol button{display:flex;align-items:center;gap:14px;width:100%;min-height:70px;padding:9px 2px;text-align:left;font:inherit;line-height:1.35}
+.leaf ol button.pressed{background:#2e271f0d}
+.leaf ol i{flex:none;display:grid;place-items:center;width:30px;color:var(--accent);font-style:normal;font-size:25px;font-weight:800}
+.leaf ol span{flex:1;min-width:0}
+.leaf ol b{display:block;font-size:19px;font-weight:700}
+.leaf ol small{display:block;margin-top:2px;font-size:15px;color:var(--soft)}
+.leaf ol u{text-decoration:none;font-size:16px;color:var(--soft);font-variant-numeric:tabular-nums}
+/* The switch, on a card of its own. */
+/* The cover. It lies on the table; 書腰 round it, as books here have. */
+.leaf.outside{background:radial-gradient(circle at 50% 42%,#f6ecd6,#e3d3b2);display:grid;place-items:center}
+.front{perspective:1200px}
+:is(#apps,.card) .privacy .jacket{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0;width:276px;height:410px;border-radius:3px 9px 9px 3px;overflow:hidden;background:var(--cloth);color:#fdf6e3;text-align:center;font:inherit;box-shadow:0 1px 2px #2e271f80,0 18px 34px #2e271f59,7px 3px 0 -2px #efe4ca,8px 4px 0 -2px #b9a885}
+.jacket::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#0000004d,#ffffff2e 7px,#00000038 15px,#0000 26px,#ffffff12 70%,#0000001f)}
+.jacket .scene{flex:none;height:204px;background:url(hours-day.webp?v=595b4a013b) 88% 72%/150% no-repeat}
+.jacket .scene.faces{--d:72px;display:grid;grid-template-columns:repeat(4,1fr);background:#ecd3a0;align-content:end}
+.jacket .scene.faces i{width:69px;height:68px}
+.jacket .scene.faces i:nth-child(n+9){grid-row:3}
+.jacket strong{flex:1;display:grid;place-items:center;font-size:52px;font-weight:800;letter-spacing:.22em;text-indent:.22em;line-height:1}
+.jacket em{flex:none;display:grid;place-items:center;min-height:96px;padding:12px 22px 12px 28px;box-sizing:border-box;background:var(--band);color:var(--bandInk);font-style:normal;font-size:16px;font-weight:700;line-height:1.55;white-space:pre-line;box-shadow:0 -2px 6px #00000033}
+@supports not (background:color-mix(in srgb,red 10%,blue)){.leaf li>i{background:#1d5a4c21}.others .leaf li>i{background:#a5402a21}.tags b{border-color:#1d5a4c6b}.others .tags b{border-color:#a5402a6b}}
