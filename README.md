@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="favicon.ico" width="72" alt="台北車站 BL12 图标">
+</p>
+
+<p align="center">
   <b>台北車站 BL12</b> · 板南線月台漫遊
 </p>
 
