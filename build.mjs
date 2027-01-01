@@ -35,7 +35,7 @@ for (const name of [...directories, ...files]) {
 
 const index = join(output, 'index.html');
 const html = withBase(await readFile(index, 'utf8'))
-  .replaceAll('https://taipei-main-station.pages.dev/', site.href)
+  .replaceAll('https://taipei-main-station-crx.pages.dev/', site.href)
   .replaceAll(/href="\/(?=[^/"]+")/g, 'href="' + base);
 await writeFile(index, html);
 

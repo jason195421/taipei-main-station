@@ -11,14 +11,14 @@
 </p>
 
 <p align="center">
-  <a href="https://taipei-main-station.pages.dev/"><img alt="在线体验" src="https://img.shields.io/badge/%E5%9C%A8%E7%B7%9A%E9%AB%94%E9%A9%97-taipei--main--station.pages.dev-4B67B4?style=flat-square&logo=googlechrome&logoColor=white&labelColor=2B3245"></a>
+  <a href="https://taipei-main-station-crx.pages.dev/"><img alt="在线体验" src="https://img.shields.io/badge/%E5%9C%A8%E7%B7%9A%E9%AB%94%E9%A9%97-taipei--main--station.pages.dev-4B67B4?style=flat-square&logo=googlechrome&logoColor=white&labelColor=2B3245"></a>
   <img alt="Node.js 24" src="https://img.shields.io/badge/Node.js-24-4B67B4?style=flat-square&logo=nodedotjs&logoColor=white&labelColor=2B3245">
   <img alt="WebGL 2" src="https://img.shields.io/badge/WebGL-2.0-4B67B4?style=flat-square&logo=webgl&logoColor=white&labelColor=2B3245">
   <img alt="移动端触控" src="https://img.shields.io/badge/%E7%A7%BB%E5%8B%95%E7%AB%AF-%E8%A7%B8%E6%8E%A7-4B67B4?style=flat-square&labelColor=2B3245">
 </p>
 
 <p align="center">
-  <a href="https://taipei-main-station.pages.dev/"><img alt="开始漫游" src="https://img.shields.io/badge/%E9%96%8B%E5%A7%8B%E6%BC%AB%E9%81%8A-%E5%9C%A8%E7%B7%9A%E7%89%88-4B67B4?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=2B3245"></a>&emsp;<a href="#%E6%9C%AC%E5%9C%B0%E8%BF%90%E8%A1%8C"><img alt="本地运行" src="https://img.shields.io/badge/%E6%9C%AC%E5%9C%B0%E9%81%8B%E8%A1%8C-node%20server.mjs-4B67B4?style=for-the-badge&logo=nodedotjs&logoColor=white&labelColor=2B3245"></a>
+  <a href="https://taipei-main-station-crx.pages.dev/"><img alt="开始漫游" src="https://img.shields.io/badge/%E9%96%8B%E5%A7%8B%E6%BC%AB%E9%81%8A-%E5%9C%A8%E7%B7%9A%E7%89%88-4B67B4?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=2B3245"></a>&emsp;<a href="#%E6%9C%AC%E5%9C%B0%E8%BF%90%E8%A1%8C"><img alt="本地运行" src="https://img.shields.io/badge/%E6%9C%AC%E5%9C%B0%E9%81%8B%E8%A1%8C-node%20server.mjs-4B67B4?style=for-the-badge&logo=nodedotjs&logoColor=white&labelColor=2B3245"></a>
 </p>
 
 <p align="center">

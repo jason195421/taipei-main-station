@@ -3,8 +3,8 @@ import {icon} from './icons.js'
 // The game never proxies an address or reads the contents of another origin.
 const landing='https://taipei-bus-ride.pages.dev/land.html#cabin'
 const home=()=>({entries:[''],at:0})
-const special=new Set(['www.youbike.com.tw','tip.railway.gov.tw','www.thsrc.com.tw','apps.apple.com','ebus.gov.taipei','www.google.com','google.com','youtube.com','www.youtube.com','m.youtube.com','youtu.be','taipei-main-station.pages.dev'])
-const primary='taipei-main-station.pages.dev'
+const special=new Set(['www.youbike.com.tw','tip.railway.gov.tw','www.thsrc.com.tw','apps.apple.com','ebus.gov.taipei','www.google.com','google.com','youtube.com','www.youtube.com','m.youtube.com','youtu.be','taipei-main-station-crx.pages.dev'])
+const primary='taipei-main-station-crx.pages.dev'
 const mark=href=>href?new URL(href).hostname.replace(/^www\./,''):'起始頁'
 const external=url=>special.has(url.hostname)||((url.hostname===primary||url.hostname==='taipei-bus-ride.vercel.app'||url.origin===location.origin)&&!/^\/land(?:\.html)?\/?$/.test(url.pathname))
 
@@ -230,7 +230,7 @@ export class HandsetBrowser{
    const items=[
      ['維基百科','https://www.wikipedia.org/','<b>W</b>'],
      ['台北公車',new URL(landing,location.origin).href,'<b>公<span>車</span></b>'],
-     ['台北車站','https://taipei-main-station.pages.dev/','<b>BL<span>12</span></b>']
+     ['台北車站','https://taipei-main-station-crx.pages.dev/','<b>BL<span>12</span></b>']
    ]
    for(const [title,url,art] of items){
      const go=document.createElement('button')
