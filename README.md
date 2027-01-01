@@ -21,7 +21,7 @@ node server.mjs
 
 播放音乐时若出现「請先點右上角開啟聲音」，按 `V` 打开声音，再点播放。
 
-当前资源包缺少部分站内屏幕视频和乘客语音，例如 `show/loops/quiet.mp4`、`sound/voice/j03.m4a`。这些请求会返回 404。手机曲目保存在 `phone/sound/`，B2 环境音保存在 `sound/upper/`。
+当前资源包缺少部分站内屏幕视频、乘客语音和动作数据，例如 `show/loops/quiet.mp4`、`sound/voice/j03.m4a` 和 `motion/index.json`。这些请求会返回 404。手机曲目保存在 `phone/sound/`，B2 环境音保存在 `sound/upper/`。
 
 ## 静态部署
 
