@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://taipei-main-station-crx.pages.dev/"><img alt="在线体验" src="https://img.shields.io/badge/%E5%9C%A8%E7%B7%9A%E9%AB%94%E9%A9%97-taipei--main--station.pages.dev-4B67B4?style=flat-square&logo=googlechrome&logoColor=white&labelColor=2B3245"></a>
+  <a href="https://taipei-main-station-crx.pages.dev/"><img alt="在线体验" src="https://img.shields.io/badge/%E5%9C%A8%E7%B7%9A%E9%AB%94%E9%A9%97-taipei--main--station--crx.pages.dev-4B67B4?style=flat-square&logo=googlechrome&logoColor=white&labelColor=2B3245"></a>
   <img alt="Node.js 24" src="https://img.shields.io/badge/Node.js-24-4B67B4?style=flat-square&logo=nodedotjs&logoColor=white&labelColor=2B3245">
   <img alt="WebGL 2" src="https://img.shields.io/badge/WebGL-2.0-4B67B4?style=flat-square&logo=webgl&logoColor=white&labelColor=2B3245">
   <img alt="移动端触控" src="https://img.shields.io/badge/%E7%A7%BB%E5%8B%95%E7%AB%AF-%E8%A7%B8%E6%8E%A7-4B67B4?style=flat-square&labelColor=2B3245">
@@ -82,7 +82,7 @@ node server.mjs
 
 ```sh
 node build.mjs                                        # 根路径
-node build.mjs https://jason195421.github.io/taipai/  # 子路径
+node build.mjs https://jason195421.github.io/taipei-main-station/  # 子路径
 ```
 
 </details>
@@ -98,7 +98,7 @@ node build.mjs https://jason195421.github.io/taipai/  # 子路径
 1. 打开仓库 **Settings → Pages → Build and deployment**，将 **Source** 设为 **GitHub Actions**。GitHub Free 的 Pages 适用于公开仓库，私有仓库需要支持 Pages 的套餐。[GitHub Pages 文档](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 2. 运行 [GitHub Pages 工作流](.github/workflows/github-pages.yml)。部署完成后，在 `github-pages` 环境查看访问地址。
 
-工作流会从 GitHub 读取实际站点地址，自动处理 `/taipai/` 这样的项目路径和自定义域名。开启 Pages 前，推送只执行构建检查。
+工作流会从 GitHub 读取实际站点地址，自动处理 `/taipei-main-station/` 这样的项目路径和自定义域名。开启 Pages 前，推送只执行构建检查。
 
 **Cloudflare Pages**
 
@@ -110,15 +110,15 @@ node build.mjs https://jason195421.github.io/taipai/  # 子路径
 | --- | --- | --- |
 | `CLOUDFLARE_ACCOUNT_ID` | Secret | Cloudflare 账号 ID |
 | `CLOUDFLARE_API_TOKEN` | Secret | 上一步生成的令牌 |
-| `CLOUDFLARE_PAGES_PROJECT_NAME` | Variable | Pages 项目名，例如 `taipai` |
+| `CLOUDFLARE_PAGES_PROJECT_NAME` | Variable | Pages 项目名，例如 `taipei-main-station-crx` |
 | `CLOUDFLARE_PAGES_URL` | Variable，可选 | 实际站点地址。默认使用 `https://项目名.pages.dev/`，域名带后缀或绑定了自定义域名时填写 |
 
 配置好项目名后，运行 [Cloudflare Pages 工作流](.github/workflows/cloudflare-pages.yml)。Wrangler 会将构建结果上传到指定项目，部署链接显示在 `cloudflare-pages` 环境中。项目名留空时，工作流跳过部署。
 
-**在本地检查部署包**：模拟 GitHub 项目站，打开 [子路径预览](http://127.0.0.1:4173/taipai/)，检查月台载入、扶梯上楼和手机切歌。
+**在本地检查部署包**：模拟 GitHub 项目站，打开 [子路径预览](http://127.0.0.1:4173/taipei-main-station/)，检查月台载入、扶梯上楼和手机切歌。
 
 ```sh
-node build.mjs https://jason195421.github.io/taipai/
+node build.mjs https://jason195421.github.io/taipei-main-station/
 node server.mjs --dist
 ```
 
