@@ -93,6 +93,17 @@ try {
     console.log(`  INFO  ${key.padEnd(24)} ${audits[key]?.displayValue || 'n/a'}`);
   }
   if (failed) {
+    // Print the main-thread hotspots so a CI failure can be diagnosed from one log.
+    for (const [audit, format] of [
+      ['long-tasks', i => `${Math.round(i.duration)} ms @ ${Math.round(i.startTime)} ms — ${i.url || 'Unattributable'}`],
+      ['bootup-time', i => `${Math.round(i.total)} ms (scripting ${Math.round(i.scripting || 0)} ms) — ${i.url || 'Unattributable'}`],
+    ]) {
+      const items = (audits[audit]?.details?.items || []).slice(0, 5);
+      if (items.length) {
+        console.error(`  ${audit}:`);
+        for (const item of items) console.error(`    ${format(item)}`);
+      }
+    }
     console.error(`${failed} Lighthouse budget check(s) failed`);
     process.exitCode = 1;
   }
