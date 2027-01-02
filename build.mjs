@@ -16,7 +16,7 @@ const directories = [
   'phone', 'player', 'show', 'small', 'snowball', 'sound', 'station', 'upper',
 ];
 const files = [
-  'index.html', 'station.js', 'station.css', 'posters.js', 'site.webmanifest',
+  'index.html', 'station.js', 'posters.js', 'site.webmanifest',
   'apple-touch-icon.png', 'bl12-b3.jpg', 'favicon-32x32.png', 'favicon.ico',
   'favicon.svg', 'icon-192.png', 'icon-512.png',
 ];
@@ -43,10 +43,21 @@ const block = /(?:[ \t]*<link rel="stylesheet" href="[^"/][^"]*">\n)+/.exec(page
 if (!block) throw new Error('No stylesheets to merge');
 const sheets = [...block[0].matchAll(/href="([^"]+)"/g)].map(m => m[1]);
 if (sheets.length < 2) throw new Error('Too few stylesheets to merge: ' + sheets);
-const merged = (await Promise.all(sheets.map(name => readFile(join(source, name), 'utf8')))).join('');
+
+// The boot sheet is inlined instead of requested: one fewer render-blocking
+// fetch and one fewer revalidation on every visit. It names no url() paths,
+// so the inline copy is byte-identical to the file.
+const boot = 'station.css';
+if (!sheets.includes(boot)) throw new Error('Missing boot stylesheet: ' + boot);
+const bootCss = await readFile(join(source, boot), 'utf8');
+if (bootCss.includes('</style')) throw new Error('Cannot inline ' + boot + ': it holds </style');
+
+const merged = (await Promise.all(sheets.filter(name => name !== boot)
+    .map(name => readFile(join(source, name), 'utf8')))).join('');
 await writeFile(join(output, 'phone', 'bundle.css'), merged);
 
-const html = withBase(page.replace(block[0], '<link rel="stylesheet" href="phone/bundle.css">\n'))
+const html = withBase(page.replace(block[0],
+    () => `<style>${bootCss}</style>\n<link rel="stylesheet" href="phone/bundle.css">\n`))
   .replaceAll('https://taipei-main-station-crx.pages.dev/', site.href)
   .replaceAll(/href="\/(?=[^/"]+")/g, 'href="' + base);
 await writeFile(index, html);

@@ -78,7 +78,7 @@ node server.mjs
 <summary><b>构建部署包</b></summary>
 <br>
 
-`build.mjs` 把站点复制到 `dist/`，按目标地址改写入口、动态模块、Worker、WebAssembly、模型和图标路径，并核对 B3、B2 模型大小及 10 个音轨文件。每次构建都会重新生成 `dist/`，修改站点请编辑仓库里的原文件。
+`build.mjs` 把站点复制到 `dist/`，按目标地址改写入口、动态模块、Worker、WebAssembly、模型和图标路径，把手机样式表合并成单个 `bundle.css` 并将 `station.css` 内联进 HTML（本地开发不受影响，源文件仍是独立样式表），再核对 B3、B2 模型大小及 10 个音轨文件。每次构建都会重新生成 `dist/`，修改站点请编辑仓库里的原文件。
 
 ```sh
 node build.mjs                                        # 根路径
