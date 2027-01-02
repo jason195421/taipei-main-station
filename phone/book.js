@@ -1,5 +1,5 @@
-import {Move,clamp} from './motion.js?v=595b4a013b'
-import {glyph,esc,btn} from './phone-ui.js?v=595b4a013b'
+import {Move,clamp} from './motion.js'
+import {glyph,esc,btn} from './phone-ui.js'
 // A small book on the phone (2027-01-01, David on 隱私: "dont make it too plain text make it more readable like a book app"): a cover, what is in it, and pages that fit the screen and
 // turn under the finger. The fold stays under it, as with paper; what lies behind shows as it lifts. Styles: book.css. Whoever makes one gives the pages (privacy.js) and keeps the place.
 // (The last four characters stay together: no line with one of them alone. `text-wrap:pretty` does that too, but leaves every line ragged in Chinese.)

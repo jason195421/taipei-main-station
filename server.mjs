@@ -41,6 +41,7 @@ const compressedTypes = new Set([
   'application/json; charset=utf-8',
   'image/svg+xml',
   'application/manifest+json',
+  'application/wasm',
 ]);
 const cache = new Map();
 

@@ -1,5 +1,5 @@
-import {glyph,esc} from './phone-ui.js?v=595b4a013b'
-import {book,bind,turn} from './book.js?v=595b4a013b'
+import {glyph,esc} from './phone-ui.js'
+import {book,bind,turn} from './book.js'
 // 設定 → 隱私 (2027-01-01, David: "in the settings we should also document our privacy … what things are collect, what things are not, for the online we should also document, they
 // should have different privacy disclosure"; then: "dont make it too plain text make it more readable like a book app"). Every sentence here has been held against the code: whoever
 // keeps or sends something new writes it down here as well. Nobody is counted (David, 1 January 2027: "delete this feature"). The version with others brings its own

@@ -189,7 +189,9 @@ window.mobileWeb = (() => {
     try { return new Response(await untie(bytes)) } catch { return plain(what, options) }
   }
   window.fetch = request
-  if (names.length !== 6) ready().catch(() => {})
+  // This build keeps no hash map, so nothing here comes packed: leave the
+  // unpacker (its fetch, its compile and its memory) until one is wanted.
+  if (Object.keys(names).length) ready().catch(() => {})
   for (const path of ['/crowd/riders.bin', '/geo/b3.glb.bin']) ahead(path)
   const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
