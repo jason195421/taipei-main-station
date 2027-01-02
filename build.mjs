@@ -34,7 +34,19 @@ for (const name of [...directories, ...files]) {
 }
 
 const index = join(output, 'index.html');
-const html = withBase(await readFile(index, 'utf8'))
+const page = await readFile(index, 'utf8');
+
+// Merge the stylesheets the page links into one file, keeping their order.
+// It lives in phone/ so the images and fonts those sheets name by hand still
+// resolve; the Vite bundle (crossorigin, /assets/) stays a file of its own.
+const block = /(?:[ \t]*<link rel="stylesheet" href="[^"/][^"]*">\n)+/.exec(page);
+if (!block) throw new Error('No stylesheets to merge');
+const sheets = [...block[0].matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+if (sheets.length < 2) throw new Error('Too few stylesheets to merge: ' + sheets);
+const merged = (await Promise.all(sheets.map(name => readFile(join(source, name), 'utf8')))).join('');
+await writeFile(join(output, 'phone', 'bundle.css'), merged);
+
+const html = withBase(page.replace(block[0], '<link rel="stylesheet" href="phone/bundle.css">\n'))
   .replaceAll('https://taipei-main-station-crx.pages.dev/', site.href)
   .replaceAll(/href="\/(?=[^/"]+")/g, 'href="' + base);
 await writeFile(index, html);
