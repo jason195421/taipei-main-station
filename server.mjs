@@ -3,7 +3,7 @@ import { readFileSync, statSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, relative, resolve, sep } from 'node:path';
-import { gzipSync } from 'node:zlib';
+import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
 
 const preview = process.argv.includes('--dist');
 const root = resolve(import.meta.dirname, preview ? 'dist' : '.');
@@ -53,14 +53,41 @@ function negotiate(request, file, details, type) {
   if (entry.key !== key) {
     entry.key = key;
     entry.etag = `W/"${key}"`;
-    entry.gzip = undefined;
+    entry.br = entry.gzip = undefined;
   }
   if (request.headers['if-none-match'] === entry.etag) return { notModified: true, entry };
-  const wantsGzip = compressedTypes.has(type) && details.size > 1024 &&
-    /\bgzip\b/.test(request.headers['accept-encoding'] || '');
-  if (!wantsGzip) return { entry };
-  if (entry.gzip === undefined) entry.gzip = gzipSync(readFileSync(file), { level: 6 });
-  return { gzip: entry.gzip, entry };
+  const accept = request.headers['accept-encoding'] || '';
+  if (!compressedTypes.has(type) || details.size <= 1024) return { entry };
+  if (/\bbr\b/.test(accept)) {
+    if (entry.br === undefined) entry.br = brotliCompressSync(readFileSync(file), {
+      params: { [constants.BROTLI_PARAM_QUALITY]: 5, [constants.BROTLI_PARAM_SIZE_HINT]: details.size },
+    });
+    if (entry.br.length < details.size) return { compressed: entry.br, encoding: 'br', entry };
+  }
+  if (/\bgzip\b/.test(accept)) {
+    if (entry.gzip === undefined) entry.gzip = gzipSync(readFileSync(file), { level: 6 });
+    if (entry.gzip.length < details.size) return { compressed: entry.gzip, encoding: 'gzip', entry };
+  }
+  return { entry };
+}
+
+// A range asks for part of a file (Safari probes every video and audio with
+// bytes=0-1, and seeking sends where it jumped to). Answer 206 from the plain
+// bytes; a compressed body and a range do not mix.
+function rangeOf(request, size) {
+  const match = /^bytes=(\d*)-(\d*)$/.exec(request.headers.range || '');
+  if (!match || (match[1] === '' && match[2] === '')) return null;
+  let start, end;
+  if (match[1] === '') {
+    const tail = Number(match[2]);
+    if (!tail) return { invalid: true };
+    start = Math.max(0, size - tail); end = size - 1;
+  } else {
+    start = Number(match[1]);
+    end = match[2] === '' ? size - 1 : Math.min(Number(match[2]), size - 1);
+    if (start >= size || Number(match[2]) < start) return { invalid: true };
+  }
+  return { start, end };
 }
 
 createServer(async (request, response) => {
@@ -93,38 +120,50 @@ createServer(async (request, response) => {
     // Pages, scripts and styles revalidate every visit so an edited file is
     // never served stale; the rest may live in the browser for an hour.
     const revalidate = ['.html', '.js', '.css'].includes(extname(file));
+    const cacheControl = revalidate ? 'no-cache' : 'public, max-age=3600';
     const negotiated = negotiate(request, file, details, type);
     if (negotiated.notModified) {
       response.writeHead(304, {
         ETag: negotiated.entry.etag,
-        'Cache-Control': 'no-cache',
+        'Cache-Control': cacheControl,
         'X-Content-Type-Options': 'nosniff',
       }).end();
       return;
     }
 
+    const partial = negotiated.compressed ? null : rangeOf(request, details.size);
+    if (partial?.invalid) {
+      response.writeHead(416, { 'Content-Range': `bytes */${details.size}` }).end();
+      return;
+    }
+
     const headers = {
       'Content-Type': type,
-      'Cache-Control': revalidate ? 'no-cache' : 'public, max-age=3600',
+      'Cache-Control': cacheControl,
+      'Accept-Ranges': 'bytes',
       'X-Content-Type-Options': 'nosniff',
     };
     if (revalidate) headers.ETag = negotiated.entry.etag;
-    if (negotiated.gzip) {
-      headers['Content-Encoding'] = 'gzip';
-      headers['Content-Length'] = negotiated.gzip.length;
+    if (negotiated.compressed) {
+      headers['Content-Encoding'] = negotiated.encoding;
+      headers['Content-Length'] = negotiated.compressed.length;
+    } else if (partial) {
+      headers['Content-Range'] = `bytes ${partial.start}-${partial.end}/${details.size}`;
+      headers['Content-Length'] = partial.end - partial.start + 1;
     } else {
       headers['Content-Length'] = details.size;
     }
-    response.writeHead(200, headers);
+    response.writeHead(partial ? 206 : 200, headers);
     if (request.method === 'HEAD') {
       response.end();
       return;
     }
-    if (negotiated.gzip) {
-      response.end(negotiated.gzip);
+    if (negotiated.compressed) {
+      response.end(negotiated.compressed);
       return;
     }
-    createReadStream(file).on('error', () => response.destroy()).pipe(response);
+    const options = partial ? { start: partial.start, end: partial.end } : {};
+    createReadStream(file, options).on('error', () => response.destroy()).pipe(response);
   } catch (error) {
     const status = error instanceof URIError ? 400 : error.code === 'ENOENT' ? 404 : 500;
     response.writeHead(status).end();
