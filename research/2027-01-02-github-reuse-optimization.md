@@ -40,6 +40,7 @@
 
 - **KTX2 zstd 超压缩不适配**：271 个 `.ktx2` 的 `supercompressionScheme = 0`、`vkFormat = 0`；`strings basis/basis_transcoder.wasm | grep -i zstd` 无输出。浏览器端 Basis 转码器不支持 zstd supercompression，强行加入会导致无法解码；gzip/br 对这些纹理均为 100%（无收益）。
 - **Lighthouse 13 已移除内置预算**：`node_modules/lighthouse/cli/cli-flags.js` 中无 `--budget-path`，包内仅 `changelog-pre10.md` 提及 `resourceSizes`。因此改用官方 CLI 产出 JSON，再由 `tools/lighthouse-audit.mjs` 对照 `lighthouse-budget.json` 断言并决定退出码。
+- **headless Chrome 在无可用 X display 时 WebGL2 初始化失败**：默认 flags 下页面会停在「無法啟動 3D 畫面」错误页，但 Lighthouse 仍给出 performance 92、3.84 MiB / 62 请求——即此前 CI 测的是错误页而非真实 3D 首屏。实测 `xvfb-run` + `--enable-unsafe-swiftshader --use-angle=swiftshader --ozone-platform=headless` 可在无 GPU 环境下创建 WebGL2 上下文，约 17–19 s 进入 `body.ready`；因此门禁统一经 `xvfb-run` 执行，并在信任任何指标前用 `puppeteer-core` 断言 `body.ready`、无 `loader.error` 与失败文案。
 - `--gltf-basisu` 不适用于本项目：自定义 WebGL 加载器不走 glTF/KHR_texture_basisu，该模式会对 3 个纹理报色彩空间 `error-6304`；采用默认 `ktx validate` 校验 KTX2 规范本身。
 
 ## 4. 已落地改动
@@ -48,10 +49,10 @@
 | --- | --- |
 | `server.mjs` | 异步 `stat`、异步 br/gzip、in-flight 压缩去重、generation 防串写、64 MB 缓存上限、`ENOTDIR` → 404；HTTP 语义不变 |
 | `build.mjs` | 生成 `dist/_headers`；子路径构建后校验根绝对路径残留 |
-| `package.json` / `package-lock.json` | 仅 `devDependencies`（3 个审计工具）+ `size-limit` 5 项配置 + `audit*` 脚本 |
-| `lighthouse-budget.json` / `tools/lighthouse-audit.mjs` | 首屏性能预算与自动启动本地 server + 运行官方 CLI + 断言 |
+| `package.json` / `package-lock.json` | 仅 `devDependencies`（4 个审计工具，含 `puppeteer-core`）+ `size-limit` 5 项配置 + `audit*` 脚本 |
+| `lighthouse-budget.json` / `tools/lighthouse-audit.mjs` | 自动 `xvfb-run` 包裹、真实 3D 可渲染性断言、启动本地 server、运行官方 CLI 并按真实首屏预算断言 |
 | `tools/ktx-audit.mjs` / `tools/ktx-known-warnings.json` | 官方 CLI 下载校验、4 路并发审计 271 个纹理、已知存量警告清单、`--strict` 选项 |
-| `.github/workflows/audit.yml` | CI：`npm ci` → size-limit → ktx validate（缓存 `.cache/ktx`）→ Lighthouse（定位 Chrome） |
+| `.github/workflows/audit.yml` | CI：`npm ci` → size-limit → ktx validate（缓存 `.cache/ktx`）→ 安装 Xvfb → 定位 Chrome → Lighthouse |
 | `.gitignore` | 追加 `/.cache/` |
 
 ## 5. 实测与负向回归
@@ -65,18 +66,24 @@
 
 HTTP 语义回归：ETag `W/"42156-1798875858569.733"` + `If-None-Match` → 304；`Range: bytes=0-99` → 206；越界 Range → 416；`/../server.mjs` → 404；`br`/`gzip`/`HEAD` 正常。`node build.mjs` 根路径与子路径均通过，子路径残留根绝对路径 0 处。
 
-### Lighthouse 首屏基线与预算（`lighthouse@13.9.1`，本地 Chromium 156 headless）
+### Lighthouse 真实 3D 首屏基线与预算（`lighthouse@13.9.1`，Chrome 156 + Xvfb + SwiftShader）
 
-| 指标 | 基线 | 预算 | 结果 |
+在 `xvfb-run -a -s '-screen 0 1280x1024x24'` 与 `--enable-unsafe-swiftshader --use-angle=swiftshader --ozone-platform=headless` 下，页面约 17–19 s 进入 `body.ready`，Lighthouse 请求中出现 1.55 MiB `.ktx2` 与 1.42 MiB `.webp`、97 个请求，确认为真实 3D 首屏。
+
+| 指标 | 实测（多次） | 预算 | 结果 |
 | --- | --- | --- | --- |
-| Performance 分数 | 74 | 观测 | — |
-| First Contentful Paint | 1.2–1.7 s | ≤ 2500 ms | PASS |
-| Total Blocking Time | 20–80 ms（本地）/ 300 ms（CI） | ≤ 450 ms | PASS |
-| Total byte weight | 3935.7 KiB（62 请求） | ≤ 4608 KiB / ≤ 80 请求 | PASS |
-| Transfer `*.bin` / `*.js` | 2778.6 / 1066.8 KiB | ≤ 3584 / ≤ 1536 KiB | PASS |
-| Largest Contentful Paint | 21.8 s（本地软件渲染）/ 1.4 s（CI） | 观测（不硬卡） | INFO |
+| 可渲染性（`body.ready`） | 17.6–19.1 s | ≤ 120 s，且无 `loader.error` / 失败文案 | PASS |
+| Performance 分数 | 36–41 | 观测 | — |
+| First Contentful Paint | 1.2–7.9 s | 观测（软件渲染，不硬卡） | INFO |
+| Total byte weight | 8103–8127 KiB（97 请求） | ≤ 10240 KiB / ≤ 120 请求 | PASS |
+| Transfer `*.bin` / `*.js` | 3676.7 / 1121.9 KiB | ≤ 4608 / ≤ 1536 KiB | PASS |
+| Transfer `*.ktx2` / `*.webp` | 1582.0 / 1421–1445 KiB | ≤ 3072 / ≤ 3072 KiB | PASS |
+| Total Blocking Time | 12,580–17,550 ms | 观测（软件渲染，不硬卡） | INFO |
+| Largest Contentful Paint | 42.8 s | 观测（软件渲染，不硬卡） | INFO |
 
-**CI 首次运行与 TBT 校准**：`audit.yml` 在 GitHub Actions `ubuntu-latest`（Google Chrome + Node 24.24.0）上的首次运行：`size-limit` 5/5 PASS，`ktx validate` 271 纹理 / 0 失败 / 3 已知警告（4.3 s），Lighthouse performance 92、FCP 1212 ms、3.84 MiB / 62 请求、`.bin` 2778.6 KiB、`.js` 1066.9 KiB 全 PASS，唯独 TBT 300 ms 超过初设的 200 ms 预算。Lighthouse 默认 simulated throttling 的 CPU 降速以 runner 性能为基准，同一份 1.94 MiB brotlied JS 在本地 20–80 ms、CI 300 ms 属于环境差异；因此把 TBT 预算校准到 450 ms（约 1.5 倍 CI 实测余量，仍可拦截真正的长任务回归），并在 `tools/lighthouse-audit.mjs` 失败时打印 `long-tasks` / `bootup-time` 热点便于定位。
+**为什么 FCP / TBT 改观测项**：SwiftShader 在 CPU 上软件光栅化整座车站，主线程长任务（如 5.3 s 的「Unattributable」和 ~8.7 s 的入口脚本）会直接推迟首次绘制，FCP 在同机多次运行中出现 1.2–7.9 s 的 6 倍波动；TBT 在默认 simulated throttling 下 ~17 s、在 `--throttling-method=provided` 下 4.4 s。这些数值取决于 runner CPU 与软件光栅化，硬卡会导致 CI flaky。因此门禁聚焦在稳定的**可渲染性**（`body.ready`、无错误页）+ **网络资源预算**（总字节、请求数、按扩展名字节），并保留 `long-tasks` / `bootup-time` 热点输出用于诊断。
+
+**历史误判记录**：此前未使用 Xvfb 时，headless Chrome 因 `eglInitialize SwANGLE failed / xcb_connect failed` 停在「無法啟動 3D 畫面」错误页，Lighthouse 仍给出 performance 92、FCP 1212 ms、3.84 MiB / 62 请求、CI TBT 300 ms 并全部通过（当时还把 TBT 预算从 200 ms 校准到 450 ms）。这些数值来自错误页，不能作为真实 3D 首屏基线；新门禁会直接拒绝该页面。
 
 ### size-limit 体积门禁（brotli quality 11）
 
@@ -99,16 +106,17 @@ HTTP 语义回归：ETag `W/"42156-1798875858569.733"` + `If-None-Match` → 304
 | --- | --- |
 | 损坏的 `.ktx2` 副本 | `FAIL ... error-4002, error-4004`，退出码 1 |
 | 额外的大 `assets/index-*.js` | size-limit 超 921.6 kB / 2.2 MB，退出码 1 |
-| 将 FCP 阈值临时改为 1 ms | `FAIL first-contentful-paint ... / 1 ms`，退出码 1 |
+| 将 `total-byte-weight` 阈值临时改为 1 KiB | `FAIL total-byte-weight ... / 1.0 KiB`，退出码 1 |
+| 临时注入 `--disable-webgl` 模拟错误页 | `FAIL renderable (body.ready) · no WebGL2 context`，打印 `loaderError: true` 与 `無法啟動 3D 畫面`，退出码 1，Lighthouse 未运行 |
 
-三项测试后均已恢复现场。
+四项测试后均已恢复现场。
 
 ## 6. 未验证范围与后续工作
 
-**未验证**：真实移动设备 WebGL/音频体验；`dist/_headers` 在 Cloudflare Pages 线上生效（需部署后 `curl -I`）；CI 上 TBT 的多次运行波动（当前仅有一次 CI 实测 300 ms）；1904 个语音文件的听感/码率 A/B。
+**未验证**：真实移动设备 WebGL/音频体验；`dist/_headers` 在 Cloudflare Pages 线上生效（需部署后 `curl -I`）；GitHub Actions 安装 Xvfb 后真实 3D 首屏指标（本地已验证，CI 待实跑）；1904 个语音文件的听感/码率 A/B。
 
 **后续工作（按收益 / 成本排序）**：
-1. 部署后核对 `_headers` 线上生效情况，并观察后续 CI 运行中 TBT 分布，必要时进一步优化首屏脚本主线程开销。
+1. 部署后核对 `_headers` 线上生效情况，并在下一次 CI 运行中确认 `body.ready` 与真实 3D 首屏字节数稳定。
 2. 取得上游 `src/` 后重编码 3 个 `warning-6030` 纹理并清空已知警告清单（可启用 `--strict`）。
 3. 评估 47 份重复文件去重（13.7 MB），需先能修改前端资源引用。
 4. 语音/纹理重编码仅在小样本质量与体积 A/B 之后再决定。

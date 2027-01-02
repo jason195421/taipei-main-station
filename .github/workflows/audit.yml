@@ -32,5 +32,7 @@ jobs:
         run: npm run audit:ktx
       - name: Locate Chrome
         run: echo "CHROME_PATH=$(command -v google-chrome || command -v chromium || command -v chromium-browser)" >> "$GITHUB_ENV"
+      - name: Install Xvfb
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends xvfb
       - name: Lighthouse budget
         run: npm run audit:lighthouse

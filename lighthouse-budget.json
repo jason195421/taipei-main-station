@@ -1,16 +1,21 @@
 {
   "url": "http://127.0.0.1:4173/",
+  "renderCheck": {
+    "timeoutMs": 120000
+  },
   "thresholds": {
-    "first-contentful-paint": 2500,
-    "total-blocking-time": 450,
-    "total-byte-weight": 4718592,
-    "network-requests": 80
+    "total-byte-weight": 10485760,
+    "network-requests": 120
   },
   "transferByExtBytes": {
-    "bin": 3670016,
-    "js": 1572864
+    "bin": 4718592,
+    "js": 1572864,
+    "ktx2": 3145728,
+    "webp": 3145728
   },
   "observed": [
+    "first-contentful-paint",
+    "total-blocking-time",
     "largest-contentful-paint",
     "speed-index"
   ]
