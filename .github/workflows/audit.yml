@@ -1,0 +1,36 @@
+name: Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Size limit
+        run: npm run audit:size
+      - name: Cache KTX-Software CLI
+        uses: actions/cache@v4
+        with:
+          path: .cache/ktx
+          key: ktx-4.4.2-linux-x86_64
+      - name: KTX2 conformance audit
+        run: npm run audit:ktx
+      - name: Locate Chrome
+        run: echo "CHROME_PATH=$(command -v google-chrome || command -v chromium || command -v chromium-browser)" >> "$GITHUB_ENV"
+      - name: Lighthouse budget
+        run: npm run audit:lighthouse

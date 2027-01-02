@@ -1,0 +1,6 @@
+{
+  "_note": "Pre-existing KTX2 2.0.4 conformance warnings in the shipped textures (warning-6030: deprecated unsized bytesPlanes for BASIS_LZ). libktx still accepts them; re-encode from source art to clear. New warnings or any error fail the audit.",
+  "art/steel.ktx2": ["warning-6030"],
+  "art/wear.ktx2": ["warning-6030"],
+  "art/Patina-full.ktx2": ["warning-6030"]
+}

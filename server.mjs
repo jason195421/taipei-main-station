@@ -1,9 +1,9 @@
 import { createReadStream } from 'node:fs';
-import { readFileSync, statSync } from 'node:fs';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, relative, resolve, sep } from 'node:path';
-import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
+import { brotliCompress, constants, gzip } from 'node:zlib';
+import { promisify } from 'node:util';
 
 const preview = process.argv.includes('--dist');
 const root = resolve(import.meta.dirname, preview ? 'dist' : '.');
@@ -43,31 +43,72 @@ const compressedTypes = new Set([
   'application/manifest+json',
   'application/wasm',
 ]);
+const compress = {
+  br: promisify(brotliCompress),
+  gzip: promisify(gzip),
+};
+// Compression runs on the libuv pool instead of the event loop: the 2.8 MB
+// entry bundle takes ~90 ms to brotli-encode, which used to stall every other
+// request (textures, audio, range probes) on the first hit of each file.
 const cache = new Map();
+const maxCacheBytes = 64 * 1024 * 1024;
+let cacheBytes = 0;
 
-function negotiate(request, file, details, type) {
+function trim(keep) {
+  for (const [name, entry] of cache) {
+    if (cacheBytes <= maxCacheBytes) break;
+    if (name === keep || entry.pending.size) continue;
+    cacheBytes -= (entry.br?.length || 0) + (entry.gzip?.length || 0);
+    cache.delete(name);
+  }
+}
+
+function forget(entry) {
+  cacheBytes -= (entry.br?.length || 0) + (entry.gzip?.length || 0);
+  entry.br = entry.gzip = undefined;
+  entry.pending.clear();
+  // A compression already in flight must not land in the entry for a newer file.
+  entry.gen = (entry.gen || 0) + 1;
+}
+
+async function encoded(file, encoding, size, entry) {
+  if (entry[encoding] !== undefined) return entry[encoding];
+  let job = entry.pending.get(encoding);
+  if (!job) {
+    const gen = entry.gen || 0;
+    const options = encoding === 'br'
+      ? { params: { [constants.BROTLI_PARAM_QUALITY]: 5, [constants.BROTLI_PARAM_SIZE_HINT]: size } }
+      : { level: 6 };
+    job = compress[encoding](await readFile(file), options).then(out => {
+      if (entry.gen !== gen) return Buffer.alloc(0);
+      const usable = out.length < size ? out : Buffer.alloc(0);
+      entry[encoding] = usable;
+      cacheBytes += usable.length;
+      trim(file);
+      return usable;
+    }).finally(() => { if (entry.pending.get(encoding) === job) entry.pending.delete(encoding); });
+    entry.pending.set(encoding, job);
+  }
+  return job;
+}
+
+async function negotiate(request, file, details, type) {
   let entry = cache.get(file);
-  if (!entry) cache.set(file, entry = {});
+  if (!entry) cache.set(file, entry = { pending: new Map() });
   // A rewritten file drops its stale compressed copy here.
   const key = `${details.size}-${details.mtimeMs}`;
   if (entry.key !== key) {
     entry.key = key;
     entry.etag = `W/"${key}"`;
-    entry.br = entry.gzip = undefined;
+    forget(entry);
   }
   if (request.headers['if-none-match'] === entry.etag) return { notModified: true, entry };
   const accept = request.headers['accept-encoding'] || '';
   if (!compressedTypes.has(type) || details.size <= 1024) return { entry };
-  if (/\bbr\b/.test(accept)) {
-    if (entry.br === undefined) entry.br = brotliCompressSync(readFileSync(file), {
-      params: { [constants.BROTLI_PARAM_QUALITY]: 5, [constants.BROTLI_PARAM_SIZE_HINT]: details.size },
-    });
-    if (entry.br.length < details.size) return { compressed: entry.br, encoding: 'br', entry };
-  }
-  if (/\bgzip\b/.test(accept)) {
-    if (entry.gzip === undefined) entry.gzip = gzipSync(readFileSync(file), { level: 6 });
-    if (entry.gzip.length < details.size) return { compressed: entry.gzip, encoding: 'gzip', entry };
-  }
+  const encoding = /\bbr\b/.test(accept) ? 'br' : /\bgzip\b/.test(accept) ? 'gzip' : null;
+  if (!encoding) return { entry };
+  const out = await encoded(file, encoding, details.size, entry);
+  if (out.length) return { compressed: out, encoding, entry };
   return { entry };
 }
 
@@ -111,7 +152,7 @@ createServer(async (request, response) => {
       return;
     }
 
-    const details = statSync(file);
+    const details = await stat(file);
     if (!details.isFile()) {
       response.writeHead(404).end();
       return;
@@ -121,7 +162,7 @@ createServer(async (request, response) => {
     // never served stale; the rest may live in the browser for an hour.
     const revalidate = ['.html', '.js', '.css'].includes(extname(file));
     const cacheControl = revalidate ? 'no-cache' : 'public, max-age=3600';
-    const negotiated = negotiate(request, file, details, type);
+    const negotiated = await negotiate(request, file, details, type);
     if (negotiated.notModified) {
       response.writeHead(304, {
         ETag: negotiated.entry.etag,
@@ -165,7 +206,7 @@ createServer(async (request, response) => {
     const options = partial ? { start: partial.start, end: partial.end } : {};
     createReadStream(file, options).on('error', () => response.destroy()).pipe(response);
   } catch (error) {
-    const status = error instanceof URIError ? 400 : error.code === 'ENOENT' ? 404 : 500;
+    const status = error instanceof URIError ? 400 : error.code === 'ENOENT' || error.code === 'ENOTDIR' ? 404 : 500;
     response.writeHead(status).end();
   }
 }).listen(port, '127.0.0.1', () => {

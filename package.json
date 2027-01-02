@@ -1,0 +1,47 @@
+{
+  "name": "taipei-main-station-audit",
+  "private": true,
+  "type": "module",
+  "description": "Development-only audit tooling; the deployed static site has zero runtime dependencies.",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "audit:size": "size-limit",
+    "audit:ktx": "node tools/ktx-audit.mjs",
+    "audit:lighthouse": "node tools/lighthouse-audit.mjs",
+    "audit": "npm run audit:size && npm run audit:ktx"
+  },
+  "devDependencies": {
+    "@size-limit/file": "14.3.0",
+    "lighthouse": "13.9.1",
+    "size-limit": "14.3.0"
+  },
+  "size-limit": [
+    {
+      "name": "Entry bundle (brotli)",
+      "path": "assets/index-*.js",
+      "limit": "900 KiB"
+    },
+    {
+      "name": "All JS chunks (brotli)",
+      "path": "assets/*.js",
+      "limit": "2.2 MB"
+    },
+    {
+      "name": "Boot stylesheet (brotli)",
+      "path": "station.css",
+      "limit": "6 KiB"
+    },
+    {
+      "name": "HTML entry (brotli)",
+      "path": "index.html",
+      "limit": "12 KiB"
+    },
+    {
+      "name": "Station bootstrap (brotli)",
+      "path": "station.js",
+      "limit": "15 KiB"
+    }
+  ]
+}

@@ -78,13 +78,44 @@ if (base !== '/') {
       .replace('return`/`+e', 'return`' + base + '`+e')
       .replace('fetch(`/`,', 'fetch(`' + base + '`,')
       .replace('/^\\/assets\\/index-', '/\\/assets\\/index-');
+    // Fail the build rather than silently publishing broken subpath URLs if a
+    // future Vite bundle changes the strings rewritten above.
+    if (script.includes('return`/`+e') ||
+        script.includes('fetch(`/`,') ||
+        script.includes(String.raw`'/^\\/assets\\/index-'`)) {
+      throw new Error('Unrewritten root path in assets/' + name);
+    }
     if (script !== original) await writeFile(file, script);
   }
+  assetRoot.lastIndex = 0;
+  if (assetRoot.test(html)) throw new Error('Unrewritten root path in index.html');
 }
 
 // A real 404 lets the asset loader retry instead of decoding an HTML fallback.
 await writeFile(join(output, '404.html'),
   `<!doctype html><meta charset="utf-8"><title>404</title><a href="${base}">回到台北車站 BL12</a>\n`);
+
+// Cloudflare Pages reads _headers from the publish root. index.html's notes
+// call for no-store on the document (Safari otherwise keeps two stations alive
+// in memory); Vite's fingerprinted chunks can be cached indefinitely.
+await writeFile(join(output, '_headers'), [
+  `${base}*`,
+  '  X-Content-Type-Options: nosniff',
+  '  Cache-Control: public, max-age=3600',
+  '',
+  `${base}assets/*`,
+  '  ! Cache-Control',
+  '  Cache-Control: public, max-age=31536000, immutable',
+  '',
+  `${base}404.html`,
+  '  ! Cache-Control',
+  '  Cache-Control: no-store',
+  '',
+  base,
+  '  ! Cache-Control',
+  '  Cache-Control: no-store',
+  '',
+].join('\n'));
 
 for (const path of ['geo/index.json', 'upper/index.json', 'upper/hall.json']) {
   const data = JSON.parse(await readFile(join(output, path), 'utf8'));
